@@ -1,0 +1,11 @@
+node_modules
+.next
+data
+.env*
+!.env.example
+.git
+docs
+tests
+.superpowers
+*.tsbuildinfo
+.DS_Store
