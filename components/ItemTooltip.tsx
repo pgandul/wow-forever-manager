@@ -47,8 +47,8 @@ export default function ItemTooltip({ item, x, y }: { item: EquippedItem; x: num
         </>
       )}
       {item.armor && <div>{item.armor}</div>}
-      {item.stats.map((s) => (
-        <div key={s.type + s.display} style={{ color: s.color }}>{s.display}</div>
+      {item.stats.map((s, i) => (
+        <div key={i} style={{ color: s.color }}>{s.display}</div>
       ))}
       {item.durability && <div>{item.durability}</div>}
       {item.requiredLevel && <div>{item.requiredLevel}</div>}

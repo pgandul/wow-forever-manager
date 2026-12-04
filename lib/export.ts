@@ -1,4 +1,13 @@
-import type { CharacterView } from "@/lib/model";
+import type { CharacterView, EquippedItem } from "@/lib/model";
+import { LEFT_SLOTS, RIGHT_SLOTS, BOTTOM_SLOTS } from "@/lib/slots";
+
+const SLOT_LABELS = new Map<string, string>(
+  [...LEFT_SLOTS, ...RIGHT_SLOTS, ...BOTTOM_SLOTS].map((s) => [s.type, s.label]),
+);
+
+function slotLabel(it: EquippedItem): string {
+  return SLOT_LABELS.get(it.slot) ?? it.slotName;
+}
 
 const DASH = "—";
 
@@ -17,7 +26,7 @@ export function toMarkdown(view: CharacterView): string {
   for (const it of view.items) {
     const stats = it.stats.length ? it.stats.map((s) => s.display).join(", ") : DASH;
     lines.push(
-      `| ${cell(it.slotName)} | [${cell(it.name)}](${it.wowheadUrl}) | ${cell(it.qualityName)} | ${it.itemLevel ?? DASH} | ${cell(stats)} |`,
+      `| ${cell(slotLabel(it))} | [${cell(it.name)}](${it.wowheadUrl}) | ${cell(it.qualityName)} | ${it.itemLevel ?? DASH} | ${cell(stats)} |`,
     );
   }
   return lines.join("\n") + "\n";
@@ -37,7 +46,7 @@ export function toJson(view: CharacterView): string {
     },
     items: view.items.map((it) => ({
       slot: it.slot,
-      slotName: it.slotName,
+      slotName: slotLabel(it),
       id: it.id,
       name: it.name,
       quality: it.qualityName,

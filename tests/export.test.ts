@@ -41,6 +41,13 @@ describe("toMarkdown", () => {
   it("escapa barras y usa — para vacíos", () => {
     expect(md).toContain("| Mano principal | [Bastón \\| raro](https://www.wowhead.com/forever/item=6318) | Raro | — | — |");
   });
+  it("usa la etiqueta propia del hueco en lugar de la de Blizzard", () => {
+    const shirt: EquippedItem = { ...neck, slot: "SHIRT", slotName: "Camisola", name: "Camisa vieja" };
+    const md = toMarkdown({ ...view, items: [shirt] });
+    expect(md).toContain("| Camisa | [Camisa vieja]");
+    expect(md).not.toContain("Camisola");
+    expect(JSON.parse(toJson({ ...view, items: [shirt] })).items[0].slotName).toBe("Camisa");
+  });
   it("sin hermandad ni ilvl", () => {
     const md2 = toMarkdown({ ...view, guild: null, averageItemLevel: null });
     expect(md2).toContain("Hermandad: — · Facción: Alianza · ilvl medio: —");

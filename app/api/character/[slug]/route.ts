@@ -23,7 +23,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     return NextResponse.json(view);
   } catch (err) {
     if (err instanceof NotFoundError) return NextResponse.json({ error: "not_found" }, { status: 404 });
-    if (err instanceof UpstreamError) return NextResponse.json({ error: "upstream" }, { status: 502 });
+    if (err instanceof UpstreamError) {
+      console.warn("[api/character]", err.message);
+      return NextResponse.json({ error: "upstream" }, { status: 502 });
+    }
     console.error("[api/character]", err);
     return NextResponse.json({ error: "internal" }, { status: 500 });
   }

@@ -59,7 +59,7 @@ export default function Armory() {
     [params, router],
   );
 
-  const initial = params.get("c");
+  const initial = params.get("c")?.toLowerCase() ?? null;
   useEffect(() => {
     if (initial && isValidSlug(initial) && state.kind === "idle") load(initial);
   }, [initial, load, state.kind]);
@@ -87,6 +87,11 @@ export default function Armory() {
               <>
                 <h2>No encontramos a {displayName(state.slug)}</h2>
                 <p>Recuerda que un personaje aparece en la API a partir de nivel 10 y después de cerrar sesión.</p>
+              </>
+            ) : state.reason === "other" ? (
+              <>
+                <h2>Algo ha fallado al cargar el personaje</h2>
+                <button className="btn-ghost" type="button" onClick={() => load(state.slug)}>Reintentar</button>
               </>
             ) : (
               <>

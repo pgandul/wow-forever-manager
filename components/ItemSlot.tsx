@@ -21,9 +21,14 @@ export default function ItemSlot({ def, item, side }: Props) {
       if (target.closest?.(".tooltip")) return;
       if (ref.current && !ref.current.contains(target)) setTip(null);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setTip(null);
+    };
     document.addEventListener("click", close);
     document.addEventListener("touchstart", close);
+    document.addEventListener("keydown", onKey);
     return () => {
+      document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", close);
       document.removeEventListener("touchstart", close);
     };
@@ -45,6 +50,7 @@ export default function ItemSlot({ def, item, side }: Props) {
   const q = `var(--q-${item.quality.toLowerCase()}, #fff)`;
 
   return (
+    <>
     <button
       ref={ref}
       type="button"
@@ -54,11 +60,15 @@ export default function ItemSlot({ def, item, side }: Props) {
       onMouseEnter={(e) => setTip((t) => (t?.pinned ? t : { x: e.clientX, y: e.clientY, pinned: false }))}
       onMouseMove={(e) => setTip((t) => (t && !t.pinned ? { x: e.clientX, y: e.clientY, pinned: false } : t))}
       onMouseLeave={() => setTip((t) => (t?.pinned ? t : null))}
-      onFocus={() => {
+      onFocus={(e) => {
+        if (e.target !== e.currentTarget) return;
         const r = ref.current?.getBoundingClientRect();
         if (r) setTip({ x: r.right, y: r.top, pinned: false });
       }}
-      onBlur={() => setTip((t) => (t?.pinned ? t : null))}
+      onBlur={(e) => {
+        if (e.target !== e.currentTarget) return;
+        setTip((t) => (t?.pinned ? t : null));
+      }}
       onClick={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         setTip((t) => (t?.pinned ? null : { x: r.left + r.width / 2, y: r.bottom, pinned: true }));
@@ -73,7 +83,8 @@ export default function ItemSlot({ def, item, side }: Props) {
           {def.label} · ilvl {item.itemLevel ?? "—"}
         </div>
       </div>
-      {tip && <ItemTooltip item={item} x={tip.x} y={tip.y} />}
     </button>
+    {tip && <ItemTooltip item={item} x={tip.x} y={tip.y} />}
+    </>
   );
 }
