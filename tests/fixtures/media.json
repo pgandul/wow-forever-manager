@@ -1,0 +1,34 @@
+{
+    "_links": {
+        "self": {
+            "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood/character-media?namespace=profile-forever-eu"
+        }
+    },
+    "character": {
+        "key": {
+            "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood?namespace=profile-forever-eu"
+        },
+        "name": "Morwyn",
+        "id": 41178481,
+        "surname": "Glenwood",
+        "slug": "morwyn-glenwood"
+    },
+    "assets": [
+        {
+            "key": "main-raw",
+            "value": "https://render.worldofwarcraft.com/forever-eu/character/113/41178481-main-raw.png"
+        },
+        {
+            "key": "main-sd-raw",
+            "value": "https://render.worldofwarcraft.com/forever-eu/character/113/41178481-main-sd-raw.png"
+        },
+        {
+            "key": "avatar",
+            "value": "https://render.worldofwarcraft.com/forever-eu/character/113/41178481-avatar.jpg"
+        },
+        {
+            "key": "avatar-sd",
+            "value": "https://render.worldofwarcraft.com/forever-eu/character/113/41178481-avatar-sd.jpg"
+        }
+    ]
+}

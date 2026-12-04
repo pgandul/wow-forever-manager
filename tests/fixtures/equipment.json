@@ -1,0 +1,1565 @@
+{
+    "_links": {
+        "self": {
+            "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood/equipment?namespace=profile-forever-eu"
+        }
+    },
+    "character": {
+        "key": {
+            "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood?namespace=profile-forever-eu"
+        },
+        "name": "Morwyn",
+        "id": 41178481,
+        "surname": "Glenwood",
+        "slug": "morwyn-glenwood"
+    },
+    "equipped_items": [
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/273457?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 273457
+            },
+            "slot": {
+                "type": "NECK",
+                "name": "Cuello"
+            },
+            "quantity": 1,
+            "context": 1,
+            "quality": {
+                "type": "RARE",
+                "name": "Raro"
+            },
+            "name": "Collera de hechicero",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/273457?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 273457
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Miscel\u00e1neo",
+                "id": 0
+            },
+            "inventory_type": {
+                "type": "NECK",
+                "name": "Cuello"
+            },
+            "binding": {
+                "type": "ON_ACQUIRE",
+                "name": "Se liga al recogerlo"
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "INTELLECT",
+                        "name": "intelecto"
+                    },
+                    "value": 2,
+                    "display": {
+                        "display_string": "+2 intelecto",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPIRIT",
+                        "name": "esp\u00edritu"
+                    },
+                    "value": 2,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+2 esp\u00edritu",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "spells": [
+                {
+                    "spell": {
+                        "key": {
+                            "href": "https://eu.api.blizzard.com/data/wow/spell/1292222?namespace=static-1.60.1_70399-forever-eu"
+                        },
+                        "name": null,
+                        "id": 1292222
+                    },
+                    "description": "Equipar: Reduce un 4% la probabilidad de golpearte de los efectos de silencio."
+                }
+            ],
+            "sell_price": {
+                "value": 878,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "8",
+                    "copper": "78"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 17,
+                    "display_string": "Necesitas ser de nivel 17"
+                }
+            },
+            "is_subclass_hidden": true
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/3748?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 3748
+            },
+            "slot": {
+                "type": "SHOULDER",
+                "name": "Hombros"
+            },
+            "quantity": 1,
+            "context": 1,
+            "quality": {
+                "type": "RARE",
+                "name": "Raro"
+            },
+            "name": "Manto felino",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/3748?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 3748
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "SHOULDER",
+                "name": "Hombro"
+            },
+            "binding": {
+                "type": "ON_ACQUIRE",
+                "name": "Se liga al recogerlo"
+            },
+            "armor": {
+                "value": 34,
+                "display": {
+                    "display_string": "34 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "INTELLECT",
+                        "name": "intelecto"
+                    },
+                    "value": 8,
+                    "display": {
+                        "display_string": "+8 intelecto",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "AGILITY",
+                        "name": "agilidad"
+                    },
+                    "value": 2,
+                    "display": {
+                        "display_string": "+2 agilidad",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPELL_POWER",
+                        "name": "poder con hechizos"
+                    },
+                    "value": 4,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+4 poder con hechizos",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "spells": [
+                {
+                    "spell": {
+                        "key": {
+                            "href": "https://eu.api.blizzard.com/data/wow/spell/1292150?namespace=static-1.60.1_70399-forever-eu"
+                        },
+                        "name": null,
+                        "id": 1292150
+                    },
+                    "description": "Equipar: Reduce el da\u00f1o de las ca\u00eddas."
+                }
+            ],
+            "sell_price": {
+                "value": 1336,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "13",
+                    "copper": "36"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 23,
+                    "display_string": "Necesitas ser de nivel 23"
+                }
+            },
+            "durability": {
+                "value": 43,
+                "display_string": "Durabilidad 43 / 45"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/6096?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6096
+            },
+            "slot": {
+                "type": "SHIRT",
+                "name": "Camisola"
+            },
+            "quantity": 1,
+            "context": 75,
+            "quality": {
+                "type": "COMMON",
+                "name": "Com\u00fan"
+            },
+            "name": "Camisa de aprendiz",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/6096?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6096
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Miscel\u00e1neo",
+                "id": 0
+            },
+            "inventory_type": {
+                "type": "BODY",
+                "name": "Camisola"
+            },
+            "sell_price": {
+                "value": 1,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "0",
+                    "copper": "1"
+                }
+            },
+            "is_subclass_hidden": true
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/6324?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6324
+            },
+            "slot": {
+                "type": "CHEST",
+                "name": "Pecho"
+            },
+            "quantity": 1,
+            "context": 1,
+            "quality": {
+                "type": "RARE",
+                "name": "Raro"
+            },
+            "name": "Togas de Arugal",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/6324?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6324
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "ROBE",
+                "name": "Pecho"
+            },
+            "binding": {
+                "type": "ON_ACQUIRE",
+                "name": "Se liga al recogerlo"
+            },
+            "armor": {
+                "value": 46,
+                "display": {
+                    "display_string": "46 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 5,
+                    "display": {
+                        "display_string": "+5 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPELL_DAMAGE_DONE",
+                        "name": "Da\u00f1o con hechizos"
+                    },
+                    "value": 6,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+6 Da\u00f1o con hechizos",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPELL_HEALING_DONE",
+                        "name": "Sanaci\u00f3n con hechizos"
+                    },
+                    "value": 18,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+18 Sanaci\u00f3n con hechizos",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SHADOW_RESISTANCE",
+                        "name": "Resistencia a las sombras"
+                    },
+                    "value": 8,
+                    "display": {
+                        "display_string": "+8 resistencia a Sombras",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPIRIT",
+                        "name": "esp\u00edritu"
+                    },
+                    "value": 6,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+6 esp\u00edritu",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 1782,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "17",
+                    "copper": "82"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 23,
+                    "display_string": "Necesitas ser de nivel 23"
+                }
+            },
+            "durability": {
+                "value": 78,
+                "display_string": "Durabilidad 78 / 80"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/14173?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 14173
+            },
+            "slot": {
+                "type": "WAIST",
+                "name": "Cintura"
+            },
+            "quantity": 1,
+            "context": 1,
+            "bonus_list": [
+                12718
+            ],
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Cord\u00f3n de bucanero del \u00e1guila",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/14173?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 14173
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "WAIST",
+                "name": "Cintura"
+            },
+            "binding": {
+                "type": "ON_EQUIP",
+                "name": "Se liga al equiparlo"
+            },
+            "armor": {
+                "value": 19,
+                "display": {
+                    "display_string": "19 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "INTELLECT",
+                        "name": "intelecto"
+                    },
+                    "value": 3,
+                    "display": {
+                        "display_string": "+3 intelecto",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 3,
+                    "display": {
+                        "display_string": "+3 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 281,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "2",
+                    "copper": "81"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 15,
+                    "display_string": "Necesitas ser de nivel 15"
+                }
+            },
+            "durability": {
+                "value": 19,
+                "display_string": "Durabilidad 19 / 20"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/6540?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6540
+            },
+            "slot": {
+                "type": "LEGS",
+                "name": "Piernas"
+            },
+            "quantity": 1,
+            "context": 1,
+            "bonus_list": [
+                12758
+            ],
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Pantalones de sauce de c\u00f3lera de Escarcha",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/6540?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6540
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "LEGS",
+                "name": "Piernas"
+            },
+            "binding": {
+                "type": "ON_EQUIP",
+                "name": "Se liga al equiparlo"
+            },
+            "armor": {
+                "value": 28,
+                "display": {
+                    "display_string": "28 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "BONUS_STAT_FROST_DAMAGE_DONE",
+                        "name": "Da\u00f1o de Escarcha"
+                    },
+                    "value": 7,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+7 Da\u00f1o de Escarcha",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 431,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "4",
+                    "copper": "31"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 13,
+                    "display_string": "Necesitas ser de nivel 13"
+                }
+            },
+            "durability": {
+                "value": 36,
+                "display_string": "Durabilidad 36 / 40"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/277218?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 277218
+            },
+            "slot": {
+                "type": "FEET",
+                "name": "Pies"
+            },
+            "quantity": 1,
+            "context": 11,
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Botas de incinerador",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/277218?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 277218
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "FEET",
+                "name": "Pies"
+            },
+            "binding": {
+                "type": "ON_ACQUIRE",
+                "name": "Se liga al recogerlo"
+            },
+            "armor": {
+                "value": 29,
+                "display": {
+                    "display_string": "29 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "INTELLECT",
+                        "name": "intelecto"
+                    },
+                    "value": 6,
+                    "display": {
+                        "display_string": "+6 intelecto",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 3,
+                    "display": {
+                        "display_string": "+3 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 1080,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "10",
+                    "copper": "80"
+                }
+            },
+            "durability": {
+                "value": 32,
+                "display_string": "Durabilidad 32 / 35"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/9793?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 9793
+            },
+            "slot": {
+                "type": "WRIST",
+                "name": "Mu\u00f1eca"
+            },
+            "quantity": 1,
+            "context": 1,
+            "bonus_list": [
+                12745
+            ],
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Pulseras de pa\u00f1o de hiedra del hechicero",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/9793?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 9793
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "WRIST",
+                "name": "Mu\u00f1eca"
+            },
+            "binding": {
+                "type": "ON_EQUIP",
+                "name": "Se liga al equiparlo"
+            },
+            "armor": {
+                "value": 17,
+                "display": {
+                    "display_string": "17 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "INTELLECT",
+                        "name": "intelecto"
+                    },
+                    "value": 4,
+                    "display": {
+                        "display_string": "+4 intelecto",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 2,
+                    "display": {
+                        "display_string": "+2 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPELL_POWER",
+                        "name": "poder con hechizos"
+                    },
+                    "value": 2,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+2 poder con hechizos",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 550,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "5",
+                    "copper": "50"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 20,
+                    "display_string": "Necesitas ser de nivel 20"
+                }
+            },
+            "durability": {
+                "value": 25,
+                "display_string": "Durabilidad 25 / 25"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/14168?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 14168
+            },
+            "slot": {
+                "type": "HANDS",
+                "name": "Manos"
+            },
+            "quantity": 1,
+            "context": 1,
+            "bonus_list": [
+                12718
+            ],
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Guantes de bucanero del \u00e1guila",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/14168?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 14168
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "HAND",
+                "name": "Manos"
+            },
+            "binding": {
+                "type": "ON_EQUIP",
+                "name": "Se liga al equiparlo"
+            },
+            "armor": {
+                "value": 21,
+                "display": {
+                    "display_string": "21 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "INTELLECT",
+                        "name": "intelecto"
+                    },
+                    "value": 3,
+                    "display": {
+                        "display_string": "+3 intelecto",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 3,
+                    "display": {
+                        "display_string": "+3 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 275,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "2",
+                    "copper": "75"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 15,
+                    "display_string": "Necesitas ser de nivel 15"
+                }
+            },
+            "durability": {
+                "value": 19,
+                "display_string": "Durabilidad 19 / 20"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/1462?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 1462
+            },
+            "slot": {
+                "type": "FINGER_1",
+                "name": "Anillo 1"
+            },
+            "quantity": 1,
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Anillo de las Sombras",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/1462?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 1462
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Miscel\u00e1neo",
+                "id": 0
+            },
+            "inventory_type": {
+                "type": "FINGER",
+                "name": "Dedo"
+            },
+            "binding": {
+                "type": "ON_EQUIP",
+                "name": "Se liga al equiparlo"
+            },
+            "unique_equipped": "\u00danico",
+            "stats": [
+                {
+                    "type": {
+                        "type": "SHADOW_RESISTANCE",
+                        "name": "Resistencia a las sombras"
+                    },
+                    "value": 5,
+                    "display": {
+                        "display_string": "+5 resistencia a Sombras",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 1306,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "13",
+                    "copper": "6"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 20,
+                    "display_string": "Necesitas ser de nivel 20"
+                }
+            },
+            "is_subclass_hidden": true
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/12006?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 12006
+            },
+            "slot": {
+                "type": "FINGER_2",
+                "name": "Anillo 2"
+            },
+            "quantity": 1,
+            "context": 1,
+            "bonus_list": [
+                12719
+            ],
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Anillo de prado de la ballena",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/12006?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 12006
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Miscel\u00e1neo",
+                "id": 0
+            },
+            "inventory_type": {
+                "type": "FINGER",
+                "name": "Dedo"
+            },
+            "binding": {
+                "type": "ON_EQUIP",
+                "name": "Se liga al equiparlo"
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 3,
+                    "display": {
+                        "display_string": "+3 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPIRIT",
+                        "name": "esp\u00edritu"
+                    },
+                    "value": 3,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+3 esp\u00edritu",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 1064,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "10",
+                    "copper": "64"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 17,
+                    "display_string": "Necesitas ser de nivel 17"
+                }
+            },
+            "is_subclass_hidden": true
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/9805?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 9805
+            },
+            "slot": {
+                "type": "BACK",
+                "name": "Espalda"
+            },
+            "quantity": 1,
+            "context": 0,
+            "bonus_list": [
+                12719
+            ],
+            "quality": {
+                "type": "UNCOMMON",
+                "name": "No com\u00fan"
+            },
+            "name": "Capa excelente de la ballena",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/9805?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 9805
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Armadura",
+                "id": 4
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Tela",
+                "id": 1
+            },
+            "inventory_type": {
+                "type": "CLOAK",
+                "name": "Espalda"
+            },
+            "binding": {
+                "type": "ON_EQUIP",
+                "name": "Se liga al equiparlo"
+            },
+            "armor": {
+                "value": 19,
+                "display": {
+                    "display_string": "19 armadura",
+                    "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1.0
+                    }
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 3,
+                    "display": {
+                        "display_string": "+3 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPIRIT",
+                        "name": "esp\u00edritu"
+                    },
+                    "value": 3,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+3 esp\u00edritu",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 709,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "7",
+                    "copper": "9"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 19,
+                    "display_string": "Necesitas ser de nivel 19"
+                }
+            },
+            "is_subclass_hidden": true
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/6318?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6318
+            },
+            "slot": {
+                "type": "MAIN_HAND",
+                "name": "Mano principal"
+            },
+            "quantity": 1,
+            "context": 1,
+            "quality": {
+                "type": "RARE",
+                "name": "Raro"
+            },
+            "name": "Bast\u00f3n de Ley de Odo",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/6318?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 6318
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Arma",
+                "id": 2
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/10?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Bast\u00f3n",
+                "id": 10
+            },
+            "inventory_type": {
+                "type": "TWOHWEAPON",
+                "name": "Dos manos"
+            },
+            "binding": {
+                "type": "ON_ACQUIRE",
+                "name": "Se liga al recogerlo"
+            },
+            "weapon": {
+                "damage": {
+                    "min_value": 37,
+                    "max_value": 56,
+                    "display_string": "37 - 56 Da\u00f1o",
+                    "damage_class": {
+                        "type": "PHYSICAL",
+                        "name": "F\u00edsico"
+                    }
+                },
+                "attack_speed": {
+                    "value": 2900,
+                    "display_string": "Velocidad 2,90"
+                },
+                "dps": {
+                    "value": 16.034483,
+                    "display_string": "(16,0 da\u00f1o por segundo)"
+                }
+            },
+            "stats": [
+                {
+                    "type": {
+                        "type": "STAMINA",
+                        "name": "aguante"
+                    },
+                    "value": 5,
+                    "display": {
+                        "display_string": "+5 aguante",
+                        "color": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1.0
+                        }
+                    }
+                },
+                {
+                    "type": {
+                        "type": "SPIRIT",
+                        "name": "esp\u00edritu"
+                    },
+                    "value": 12,
+                    "is_equip_bonus": true,
+                    "display": {
+                        "display_string": "+12 esp\u00edritu",
+                        "color": {
+                            "r": 0,
+                            "g": 255,
+                            "b": 0,
+                            "a": 1.0
+                        }
+                    }
+                }
+            ],
+            "sell_price": {
+                "value": 4602,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "46",
+                    "copper": "2"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 21,
+                    "display_string": "Necesitas ser de nivel 21"
+                }
+            },
+            "durability": {
+                "value": 95,
+                "display_string": "Durabilidad 95 / 95"
+            }
+        },
+        {
+            "item": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/5198?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 5198
+            },
+            "slot": {
+                "type": "RANGED",
+                "name": "A distancia"
+            },
+            "quantity": 1,
+            "context": 1,
+            "quality": {
+                "type": "RARE",
+                "name": "Raro"
+            },
+            "name": "Vara para remover galletas",
+            "media": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/media/item/5198?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "id": 5198
+            },
+            "item_class": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Arma",
+                "id": 2
+            },
+            "item_subclass": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/19?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Varita",
+                "id": 19
+            },
+            "inventory_type": {
+                "type": "RANGEDRIGHT",
+                "name": "A distancia"
+            },
+            "binding": {
+                "type": "ON_ACQUIRE",
+                "name": "Se liga al recogerlo"
+            },
+            "weapon": {
+                "damage": {
+                    "min_value": 20,
+                    "max_value": 38,
+                    "display_string": "20 - 38 Arcano Da\u00f1o",
+                    "damage_class": {
+                        "type": "ARCANE",
+                        "name": "Arcano"
+                    }
+                },
+                "attack_speed": {
+                    "value": 1300,
+                    "display_string": "Velocidad 1,30"
+                },
+                "dps": {
+                    "value": 22.307692,
+                    "display_string": "(22,3 da\u00f1o por segundo)"
+                }
+            },
+            "spells": [
+                {
+                    "spell": {
+                        "key": {
+                            "href": "https://eu.api.blizzard.com/data/wow/spell/1322312?namespace=static-1.60.1_70399-forever-eu"
+                        },
+                        "name": "Vara para remover de Cocinitas",
+                        "id": 1322312
+                    },
+                    "description": "Equipar: Aumenta un 25% tu velocidad de cocina."
+                }
+            ],
+            "sell_price": {
+                "value": 1693,
+                "display_strings": {
+                    "header": "Precio de venta:",
+                    "gold": "0",
+                    "silver": "16",
+                    "copper": "93"
+                }
+            },
+            "requirements": {
+                "level": {
+                    "value": 17,
+                    "display_string": "Necesitas ser de nivel 17"
+                }
+            },
+            "durability": {
+                "value": 48,
+                "display_string": "Durabilidad 48 / 50"
+            }
+        }
+    ]
+}
