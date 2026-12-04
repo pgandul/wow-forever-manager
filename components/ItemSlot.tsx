@@ -17,7 +17,9 @@ export default function ItemSlot({ def, item, side }: Props) {
   useEffect(() => {
     if (!tip?.pinned) return;
     const close = (e: MouseEvent | TouchEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setTip(null);
+      const target = e.target as Element;
+      if (target.closest?.(".tooltip")) return;
+      if (ref.current && !ref.current.contains(target)) setTip(null);
     };
     document.addEventListener("click", close);
     document.addEventListener("touchstart", close);

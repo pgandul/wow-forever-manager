@@ -6,11 +6,17 @@ import ItemSlot from "@/components/ItemSlot";
 export function PaperDollSkeleton() {
   const col = (n: number) => Array.from({ length: n }, (_, i) => <div key={i} className="skeleton skeleton-slot" />);
   return (
-    <section className="panel doll" aria-busy="true">
-      <div className="doll-col">{col(8)}</div>
-      <div className="doll-render skeleton" />
-      <div className="doll-col">{col(8)}</div>
-    </section>
+    <>
+      <div className="header-skeleton" aria-hidden="true">
+        <div className="skeleton" />
+        <div className="skeleton" />
+      </div>
+      <section className="panel doll doll-skeleton" aria-busy="true">
+        <div className="doll-col">{col(8)}</div>
+        <div className="doll-render skeleton" />
+        <div className="doll-col">{col(8)}</div>
+      </section>
+    </>
   );
 }
 

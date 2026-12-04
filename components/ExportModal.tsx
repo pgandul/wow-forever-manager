@@ -9,6 +9,7 @@ export default function ExportModal({ view, onClose }: { view: CharacterView; on
   const [format, setFormat] = useState<Format>("markdown");
   const [copied, setCopied] = useState(false);
   const areaRef = useRef<HTMLTextAreaElement>(null);
+  const copyRef = useRef<HTMLButtonElement>(null);
   const text = useMemo(() => (format === "markdown" ? toMarkdown(view) : toJson(view)), [format, view]);
 
   useEffect(() => {
@@ -18,19 +19,29 @@ export default function ExportModal({ view, onClose }: { view: CharacterView; on
   }, [onClose]);
 
   useEffect(() => {
+    copyRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
     if (!copied) return;
     const t = setTimeout(() => setCopied(false), 2000);
     return () => clearTimeout(t);
   }, [copied]);
 
   async function copy() {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(text);
+      ok = true;
     } catch {
-      areaRef.current?.select();
-      document.execCommand("copy");
+      try {
+        areaRef.current?.select();
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
     }
-    setCopied(true);
+    if (ok) setCopied(true);
   }
 
   return (
@@ -51,7 +62,7 @@ export default function ExportModal({ view, onClose }: { view: CharacterView; on
         <textarea ref={areaRef} readOnly value={text} spellCheck={false} aria-label="Resultado de la exportación" />
         <div className="modal-actions">
           {copied && <span className="copied" role="status">¡Copiado!</span>}
-          <button className="btn" type="button" onClick={copy}>Copiar</button>
+          <button ref={copyRef} className="btn" type="button" onClick={copy}>Copiar</button>
         </div>
       </div>
     </div>
