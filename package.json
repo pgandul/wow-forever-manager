@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 0.0.0.0",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H 0.0.0.0",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lan": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/lan-urls.mts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
