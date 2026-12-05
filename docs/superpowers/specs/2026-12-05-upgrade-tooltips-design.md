@@ -110,7 +110,7 @@ Salida esperada para 6460 (Garra de Cobrahn):
 ## Errores
 
 - Si falla un tooltip de zona durante la descarga, se registra y se continúa.
-- Si falla el tooltip de un objeto en la interfaz, se muestra el mensaje de error dentro del tooltip y no se reintenta hasta recargar la página.
+- Si falla el tooltip de un objeto en la interfaz, se muestra el mensaje de error dentro del tooltip. Los errores no se guardan en memoria, así que se reintenta al volver a pasar el ratón.
 
 ## Tests
 
@@ -128,4 +128,5 @@ Salida esperada para 6460 (Garra de Cobrahn):
 - Misiones: dónde empiezan, objetivos y recompensas (fase de mazmorras).
 - Quién enseña o vende cada receta.
 - Élite y nivel del PNJ (no tenemos su id).
+- Nombre del PNJ en español en "cómo conseguirlo": el catálogo guarda el nombre en inglés (es la clave del cruce con `DUNGEONS`), mientras que el tooltip lo muestra en español (por ejemplo, "Scorn" frente a "Desdén").
 - Traducir al inglés el texto del código existente.
