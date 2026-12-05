@@ -27,3 +27,25 @@ export function createCharacterApi(client: BlizzardClient, cache: Cache): Charac
     },
   };
 }
+
+export interface RawSpecializations {
+  specialization_groups?: { is_active?: boolean; specializations?: { specialization?: { id?: number; name?: string } }[] }[];
+}
+export interface RawProfessions {
+  primaries?: { tiers?: { known_recipes?: { id: number }[] }[] }[];
+  secondaries?: { tiers?: { known_recipes?: { id: number }[] }[] }[];
+}
+export interface ProfileExtrasApi {
+  getSpecializations(slug: string): Promise<RawSpecializations>;
+  getProfessions(slug: string): Promise<RawProfessions>;
+}
+
+export function createProfileExtrasApi(client: BlizzardClient, cache: Cache): ProfileExtrasApi {
+  const base = (slug: string) => `/profile/wow/character/${encodeURIComponent(slug)}`;
+  return {
+    getSpecializations: (slug) =>
+      cached(cache, `bz:specs:${slug}`, TTL, () => client.fetchJson<RawSpecializations>(`${base(slug)}/specializations`, "profile")),
+    getProfessions: (slug) =>
+      cached(cache, `bz:profs:${slug}`, TTL, () => client.fetchJson<RawProfessions>(`${base(slug)}/professions`, "profile")),
+  };
+}
