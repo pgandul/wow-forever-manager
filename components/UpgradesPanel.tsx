@@ -73,9 +73,12 @@ export default function UpgradesPanel({ slug }: { slug: string }) {
                   {slot.label}
                   <span className="upgrade-equipped">{slot.equipped ? slot.equipped.name : "(vacío)"}</span>
                 </h3>
-                {now.length ? now.map((s) => <UpgradeCard key={s.id} s={s} />) : <p className="upgrade-none">✓ Sin mejoras ahora</p>}
+                {now.length ? now.map((s) => <UpgradeCard key={s.id} s={s} />) : (
+                  <p className="upgrade-none">{slot.now.length ? "Ocultas por el filtro" : "✓ Sin mejoras ahora"}</p>
+                )}
                 {soon.length > 0 && (
                   <div className="upgrade-soon">
+                    <div className="upgrade-soon-level">Próximos</div>
                     {soon.map((s) => (
                       <div key={s.id}>
                         <div className="upgrade-soon-level">Nivel {s.requiredLevel}</div>

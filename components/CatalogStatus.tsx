@@ -6,6 +6,7 @@ const PHASE: Record<string, string> = { items: "Objetos por nivel", tooltips: "E
 
 export default function CatalogStatus({ onReady }: { onReady: () => void }) {
   const [status, setStatus] = useState<JobStatus | null>(null);
+  const [startError, setStartError] = useState<string | null>(null);
   const wasRunning = useRef(false);
 
   useEffect(() => {
@@ -28,8 +29,14 @@ export default function CatalogStatus({ onReady }: { onReady: () => void }) {
   }, [onReady, status?.state === "running"]); // reinicia el sondeo al empezar una descarga
 
   async function start() {
-    const s = (await (await fetch("/api/catalog", { method: "POST" })).json()) as JobStatus;
-    setStatus(s);
+    setStartError(null);
+    try {
+      const res = await fetch("/api/catalog", { method: "POST" });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus((await res.json()) as JobStatus);
+    } catch {
+      setStartError("No se pudo iniciar la descarga.");
+    }
   }
 
   if (!status) return <div className="catalog-status">Comprobando catálogo…</div>;
@@ -46,12 +53,13 @@ export default function CatalogStatus({ onReady }: { onReady: () => void }) {
     <div className="catalog-status">
       {status.downloadedAt ? (
         <span>
-          Catálogo del {new Date(status.downloadedAt).toLocaleDateString("es-ES")} · {status.itemCount.toLocaleString("es-ES")} objetos
+          Catálogo del {new Date(status.downloadedAt).toLocaleDateString("es-ES")} · {status.itemCount.toLocaleString("es-ES", { useGrouping: "always" as unknown as boolean })} objetos
         </span>
       ) : (
         <span>Para sugerir mejoras hace falta descargar el catálogo de objetos (tarda unos minutos).</span>
       )}
       {status.state === "error" && <span className="form-error">La última descarga falló: {status.error}</span>}
+      {startError && <span className="form-error">{startError}</span>}
       <button className="btn-ghost" type="button" onClick={start}>
         {status.downloadedAt ? "Actualizar" : "Descargar catálogo"}
       </button>
