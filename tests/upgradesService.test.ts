@@ -4,10 +4,11 @@ import equipment from "./fixtures/equipment.json";
 import specializations from "./fixtures/specializations.json";
 import professions from "./fixtures/professions.json";
 import { mergeBlizzardStats } from "@/lib/upgrades/equippedStats";
-import { loadUpgrades, CatalogMissingError, type UpgradeServiceDeps } from "@/lib/upgrades/service";
+import { loadUpgrades, buildBossZones, CatalogMissingError, type UpgradeServiceDeps } from "@/lib/upgrades/service";
 import { NotFoundError } from "@/lib/blizzard/client";
 import type { RawEquipment, RawProfile } from "@/lib/model";
 import type { CatalogItem, RecipeRow } from "@/lib/catalog/types";
+import type { ZoneInfo } from "@/lib/wowhead/zone";
 
 const knownRecipeId = professions.primaries[0].tiers[0].known_recipes[0].id;
 
@@ -31,6 +32,7 @@ function deps(over: Partial<UpgradeServiceDeps> = {}): UpgradeServiceDeps {
       info: () => ({ downloadedAt: "2026-12-05T10:00:00.000Z", itemCount: 1 }),
       items: () => [hood],
       recipesByItem: () => new Map([[hood.id, [recipe]]]),
+      zones: () => new Map(),
     },
     equippedStats: vi.fn(async () => ({ icon: null, stats: { int: 1 }, drop: null, randomEnchant: false, classes: null })),
     ...over,
@@ -73,10 +75,10 @@ describe("loadUpgrades", () => {
     expect(view.spec).toEqual({ id: 6, name: "Mago Escarcha", detected: true });
     expect(view.level).toBe((profile as unknown as RawProfile).level);
     const head = view.slots.find((s) => s.slot === "HEAD")!;
-    expect(head.now[0]).toMatchObject({ id: hood.id, sources: [{ kind: "craft", profession: "Sastrería", known: true }] });
+    expect(head.now[0]).toMatchObject({ id: hood.id, sources: [{ kind: "craft", profession: "Sastrería", known: true, reagents: [] }] });
   });
   it("409 lógico: sin catálogo lanza CatalogMissingError", async () => {
-    const d = deps({ catalog: { info: () => null, items: () => [], recipesByItem: () => new Map() } });
+    const d = deps({ catalog: { info: () => null, items: () => [], recipesByItem: () => new Map(), zones: () => new Map() } });
     await expect(loadUpgrades("morwyn-glenwood", d)).rejects.toBeInstanceOf(CatalogMissingError);
   });
   it("si fallan spec y profesiones, sigue con la spec por defecto y recetas desconocidas", async () => {
@@ -89,11 +91,21 @@ describe("loadUpgrades", () => {
     const view = await loadUpgrades("morwyn-glenwood", d);
     expect(view.spec).toMatchObject({ name: "Mago Arcano", detected: false });
     const head = view.slots.find((s) => s.slot === "HEAD")!;
-    expect(head.now[0].sources).toEqual([{ kind: "craft", profession: "Sastrería", known: false }]);
+    expect(head.now[0].sources).toEqual([{ kind: "craft", profession: "Sastrería", known: false, reagents: [] }]);
   });
   it("propaga NotFoundError del perfil", async () => {
     const d = deps();
     (d.api.getProfile as ReturnType<typeof vi.fn>).mockRejectedValueOnce(new NotFoundError("x"));
     await expect(loadUpgrades("a-b", d)).rejects.toBeInstanceOf(NotFoundError);
+  });
+});
+
+describe("buildBossZones", () => {
+  it("maps every boss of a present zone and ignores absent zones", () => {
+    const wailing: ZoneInfo = { id: 718, name: "Wailing Caverns", type: "Dungeon", levels: "17-27", territory: null, location: null };
+    const m = buildBossZones(new Map([[718, wailing]]));
+    expect(m.get("Lord Cobrahn")).toBe(wailing);
+    expect(m.get("Mutanus the Devourer")).toBe(wailing);
+    expect(m.has("Ragnaros")).toBe(false);
   });
 });
