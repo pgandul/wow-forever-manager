@@ -1,0 +1,461 @@
+{
+ "_links": {
+  "self": {
+   "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood/professions?namespace=profile-forever-eu"
+  }
+ },
+ "character": {
+  "key": {
+   "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood?namespace=profile-forever-eu"
+  },
+  "name": "Morwyn",
+  "id": 41178481,
+  "surname": "Glenwood",
+  "slug": "morwyn-glenwood"
+ },
+ "primaries": [
+  {
+   "profession": {
+    "key": {
+     "href": "https://eu.api.blizzard.com/data/wow/profession/197?namespace=static-1.60.1_70399-forever-eu"
+    },
+    "name": "Tailoring",
+    "id": 197
+   },
+   "tiers": [
+    {
+     "skill_points": 106,
+     "max_skill_points": 150,
+     "tier": {
+      "name": "Tailoring",
+      "id": 2948
+     },
+     "known_recipes": [
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4408?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Stylish Blue Shirt",
+       "id": 4408
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/6577?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Simple Linen Boots",
+       "id": 6577
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/6576?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Simple Linen Pants",
+       "id": 6576
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2409?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Brown Linen Shirt",
+       "id": 2409
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/6579?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Colorful Kilt",
+       "id": 6579
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4848?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Linen Belt",
+       "id": 4848
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2359?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Bolt of Linen Cloth",
+       "id": 2359
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2360?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Linen Cloak",
+       "id": 2360
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2361?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Brown Linen Vest",
+       "id": 2361
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2370?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Bolt of Woolen Cloth",
+       "id": 2370
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2371?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Woolen Cape",
+       "id": 2371
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2374?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Gray Woolen Robe",
+       "id": 2374
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2376?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Bolt of Silk Cloth",
+       "id": 2376
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2378?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Heavy Linen Gloves",
+       "id": 2378
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/2381?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Heavy Woolen Gloves",
+       "id": 2381
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4001?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Linen Bag",
+       "id": 4001
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4002?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Woolen Bag",
+       "id": 4002
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/56361?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Faction Banner",
+       "id": 56361
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/55432?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Filigreed Silky Gown",
+       "id": 55432
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/55433?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Filigreed Flame Gown",
+       "id": 55433
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/55436?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Filigreed Shining Gown",
+       "id": 55436
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/55450?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Filigreed Silky Leggings",
+       "id": 55450
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/55367?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Woolen Reagent Bag",
+       "id": 55367
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profession": {
+    "key": {
+     "href": "https://eu.api.blizzard.com/data/wow/profession/333?namespace=static-1.60.1_70399-forever-eu"
+    },
+    "name": "Enchanting",
+    "id": 333
+   },
+   "tiers": [
+    {
+     "skill_points": 57,
+     "max_skill_points": 75,
+     "tier": {
+      "name": "Enchanting",
+      "id": 2940
+     },
+     "known_recipes": [
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/7999?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Lesser Magic Wand",
+       "id": 7999
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/7316?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Disenchant",
+       "id": 7316
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4289?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Enchant Bracer - Inferior Stamina",
+       "id": 4289
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4290?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Enchant Chest - Inferior Stamina",
+       "id": 4290
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4291?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Runed Copper Rod",
+       "id": 4291
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4293?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Enchant Bracer - Minor Deflect",
+       "id": 4293
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4297?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Enchant Chest - Minor Intellect",
+       "id": 4297
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4300?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Enchant Cloak - Minor Resistance",
+       "id": 4300
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/52649?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Enchanted Lute",
+       "id": 52649
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/54213?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Dust to Motes",
+       "id": 54213
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/54214?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Novice's Practice Wand",
+       "id": 54214
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "secondaries": [
+  {
+   "profession": {
+    "key": {
+     "href": "https://eu.api.blizzard.com/data/wow/profession/185?namespace=static-1.60.1_70399-forever-eu"
+    },
+    "name": "Cooking",
+    "id": 185
+   },
+   "tiers": [
+    {
+     "skill_points": 37,
+     "max_skill_points": 75,
+     "tier": {
+      "name": "Cooking",
+      "id": 2939
+     },
+     "known_recipes": [
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/1535?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Charred Wolf Meat",
+       "id": 1535
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/1536?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Spiced Wolf Meat",
+       "id": 1536
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/1537?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Roasted Boar Meat",
+       "id": 1537
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4786?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Herb Baked Egg",
+       "id": 4786
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/52640?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Basic Campfire",
+       "id": 52640
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profession": {
+    "key": {
+     "href": "https://eu.api.blizzard.com/data/wow/profession/356?namespace=static-1.60.1_70399-forever-eu"
+    },
+    "name": "Fishing",
+    "id": 356
+   },
+   "tiers": [
+    {
+     "skill_points": 20,
+     "max_skill_points": 75,
+     "tier": {
+      "name": "Fishing",
+      "id": 2943
+     },
+     "known_recipes": [
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4344?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Fishing",
+       "id": 4344
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/52639?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Fish Bowl",
+       "id": 52639
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "profession": {
+    "key": {
+     "href": "https://eu.api.blizzard.com/data/wow/profession/129?namespace=static-1.60.1_70399-forever-eu"
+    },
+    "name": "First Aid",
+    "id": 129
+   },
+   "tiers": [
+    {
+     "skill_points": 81,
+     "max_skill_points": 150,
+     "tier": {
+      "name": "First Aid",
+      "id": 2942
+     },
+     "known_recipes": [
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/4417?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Anti-Venom",
+       "id": 4417
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/1838?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Linen Bandage",
+       "id": 1838
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/1839?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Heavy Linen Bandage",
+       "id": 1839
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/1840?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Wool Bandage",
+       "id": 1840
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/52641?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "First Aid Kit",
+       "id": 52641
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/54191?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Minor Healing Potion",
+       "id": 54191
+      },
+      {
+       "key": {
+        "href": "https://eu.api.blizzard.com/data/wow/recipe/54192?namespace=static-1.60.1_70399-forever-eu"
+       },
+       "name": "Lesser Healing Potion",
+       "id": 54192
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "_links": {
+  "self": {
+   "href": "https://eu.api.blizzard.com/data/wow/profession/165/skill-tier/2945?namespace=static-1.60.1_70399-forever-eu"
+  }
+ },
+ "id": 2945,
+ "name": "Peletería",
+ "minimum_skill_level": 1,
+ "maximum_skill_level": 75,
+ "categories": [
+  {
+   "name": "Botas de cuero",
+   "recipes": [
+    {
+     "key": {
+      "href": "https://eu.api.blizzard.com/data/wow/recipe/1353?namespace=static-1.60.1_70399-forever-eu"
+     },
+     "name": "Botas de cuero cosidas a mano",
+     "id": 1353
+    },
+    {
+     "key": {
+      "href": "https://eu.api.blizzard.com/data/wow/recipe/1359?namespace=static-1.60.1_70399-forever-eu"
+     },
+     "name": "Botas finas de cuero",
+     "id": 1359
+    }
+   ]
+  },
+  {
+   "name": "Musleras de cuero",
+   "recipes": [
+    {
+     "key": {
+      "href": "https://eu.api.blizzard.com/data/wow/recipe/1355?namespace=static-1.60.1_70399-forever-eu"
+     },
+     "name": "Pantalones de cuero cosidos a mano",
+     "id": 1355
+    },
+    {
+     "key": {
+      "href": "https://eu.api.blizzard.com/data/wow/recipe/2167?namespace=static-1.60.1_70399-forever-eu"
+     },
+     "name": "Pantalones de cuero estampado",
+     "id": 2167
+    }
+   ]
+  }
+ ]
+}
