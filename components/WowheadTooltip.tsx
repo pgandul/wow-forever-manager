@@ -30,7 +30,8 @@ export default function WowheadTooltip({ id, x, y, wowheadUrl }: { id: number; x
       .then(async (res) => (res.ok ? ({ state: "ok", lines: (await res.json()).lines } as Loaded) : ({ state: "error" } as Loaded)))
       .catch(() => ({ state: "error" }) as Loaded)
       .then((loaded) => {
-        memo.set(id, loaded);
+        // Only successes are memoised, so a transient failure can be retried on the next hover.
+        if (loaded.state === "ok") memo.set(id, loaded);
         if (alive) setData(loaded);
       });
     return () => { alive = false; };
