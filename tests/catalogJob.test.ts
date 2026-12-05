@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { createCatalogJob } from "@/lib/catalog/job";
 import { createCatalogStore } from "@/lib/catalog/store";
 import type { CatalogItem } from "@/lib/catalog/types";
@@ -36,6 +36,7 @@ describe("catalog job", () => {
   });
 
   it("error: conserva el catálogo anterior", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const store = createCatalogStore(":memory:");
     store.replaceAll([item], [], "2026-12-01T00:00:00.000Z");
     const d = deferred<never>();
@@ -46,5 +47,7 @@ describe("catalog job", () => {
     expect(job.status()).toMatchObject({
       state: "error", error: "Blizzard respondió 503", downloadedAt: "2026-12-01T00:00:00.000Z", itemCount: 1,
     });
+    expect(warn).toHaveBeenCalledWith("[catalog] descarga fallida:", "Blizzard respondió 503");
+    warn.mockRestore();
   });
 });
