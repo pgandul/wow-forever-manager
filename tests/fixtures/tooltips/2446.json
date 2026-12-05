@@ -1,0 +1,7 @@
+{
+ "name": "Kite Shield",
+ "quality": 1,
+ "icon": "inv_shield_06",
+ "tooltip": "<table><tr><td><!--nstart--><b class=\"q1\">Kite Shield</b><!--nend--><!--ndstart--><!--ndend--><span class=\"q\"><br>Item Level <!--ilvl-->27</span><!--bo--><!--ue--><!--ue--><table width=\"100%\"><tr><td>Off Hand</td><th><!--scstart4:6--><span class=\"q1\">Shield</span><!--scend--></th></tr></table><!--rf--><span><!--amr-->491 Armor</span><br>9 Block<!--ebstats--><!--egstats--><!--eistats--><!--nameDescStats--><!--rs--><!--e--><!--ps--><br>Durability 80 / 80</td></tr></table><table><tr><td>Requires Level <!--rlvl-->22<br><!--rr--><!--itemEffects:0--><!--pvpEquip--><!--pvpEquip--><div class=\"whtt-sellprice\">Sell Price: <span class=\"moneysilver\">12</span> <span class=\"moneycopper\">36</span></div></td></tr></table>",
+ "spells": []
+}

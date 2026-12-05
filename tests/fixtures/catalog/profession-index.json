@@ -1,0 +1,100 @@
+{
+    "_links": {
+        "self": {
+            "href": "https://eu.api.blizzard.com/data/wow/profession/?namespace=static-1.60.1_70399-forever-eu"
+        }
+    },
+    "professions": [
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/197?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Costura",
+            "id": 197
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/185?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Cocina",
+            "id": 185
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/165?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Peletería",
+            "id": 165
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/393?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Desollar",
+            "id": 393
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/333?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Encantamiento",
+            "id": 333
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/186?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Minería",
+            "id": 186
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/164?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Herrería",
+            "id": 164
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/202?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Ingeniería",
+            "id": 202
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/356?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Pesca",
+            "id": 356
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/171?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Alquimia",
+            "id": 171
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/182?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Botánica",
+            "id": 182
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/129?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Primeros auxilios",
+            "id": 129
+        },
+        {
+            "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/profession/2933?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": null,
+            "id": 2933
+        }
+    ]
+}

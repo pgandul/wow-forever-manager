@@ -22,6 +22,20 @@ export function iconUrl(icon: string): string {
   return `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
 }
 
+/** JSON del tooltip de Wowhead Forever, o null si falla (red, timeout o respuesta no OK). */
+export async function fetchTooltipJson(id: number, fetchFn: typeof fetch = fetch): Promise<unknown | null> {
+  try {
+    const res = await fetchFn(`https://nether.wowhead.com/forever/tooltip/item/${id}`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 export async function getItemTooltip(
   id: number,
   deps: { cache: Cache; fetchFn?: typeof fetch },
@@ -29,17 +43,7 @@ export async function getItemTooltip(
   const key = `wh:item:${id}`;
   const hit = deps.cache.get<WowheadItemInfo>(key);
   if (hit) return hit;
-  const fetchFn = deps.fetchFn ?? fetch;
-  try {
-    const res = await fetchFn(`https://nether.wowhead.com/forever/tooltip/item/${id}`, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return null;
-    const info = parseTooltip(await res.json());
-    if (info) deps.cache.set(key, info, null);
-    return info;
-  } catch {
-    return null;
-  }
+  const info = parseTooltip(await fetchTooltipJson(id, deps.fetchFn));
+  if (info) deps.cache.set(key, info, null);
+  return info;
 }

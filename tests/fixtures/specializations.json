@@ -1,0 +1,52 @@
+{
+ "_links": {
+  "self": {
+   "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood/specializations?namespace=profile-forever-eu"
+  }
+ },
+ "character": {
+  "key": {
+   "href": "https://eu.api.blizzard.com/profile/wow/character/morwyn-glenwood?namespace=profile-forever-eu"
+  },
+  "name": "Morwyn",
+  "id": 41178481,
+  "surname": "Glenwood",
+  "slug": "morwyn-glenwood"
+ },
+ "specialization_groups": [
+  {
+   "is_active": true,
+   "specializations": [
+    {
+     "specialization": {
+      "key": {
+       "href": "https://eu.api.blizzard.com/data/wow/playable-specialization/6?namespace=static-1.60.1_70399-forever-eu"
+      },
+      "name": "Escarcha",
+      "id": 6
+     },
+     "talents": [
+      {
+       "talent": {
+        "name": "Descarga de Escarcha mejorada",
+        "id": 135309
+       },
+       "spell_tooltip": {
+        "spell": {
+         "name": "Descarga de Escarcha mejorada",
+         "id": 11070
+        },
+        "description": "Reduce 0,5 s el tiempo de lanzamiento de tu hechizo Descarga de Escarcha.",
+        "cast_time": "Pasivo",
+        "power_cost": null
+       },
+       "talent_rank": 5
+      }
+     ],
+     "specialization_name": "Escarcha",
+     "spent_points": 18
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "name": "Silky Gown",
+ "quality": 3,
+ "icon": "inv_chest_cloth_03",
+ "tooltip": "<table><tr><td><!--nstart--><b class=\"q3\">Silky Gown</b><!--nend--><!--ndstart--><!--ndend--><span class=\"q\"><br>Item Level <!--ilvl-->27</span><!--bo--><br>Binds when picked up<!--ue--><!--ue--><table width=\"100%\"><tr><td>Chest</td><th><!--scstart4:1--><span class=\"q1\">Cloth</span><!--scend--></th></tr></table><!--rf--><span><!--amr-->45 Armor</span><br><span><!--stat7-->+6 Stamina</span><br><span><!--stat5-->+7 Intellect</span><br><span><!--stat6-->+4 Spirit</span><!--ebstats--><!--egstats--><!--eistats--><!--nameDescStats--><!--rs--><!--e--><!--ps--><br>Durability 80 / 80</td></tr></table><table><tr><td>Requires Level <!--rlvl-->22<br><!--rr--><span class=\"q2\">Equip: Increases damage done by Frost spells and effects by up to <!--rtg87-->13.</span><!--itemEffects:1--><br><!--pvpEquip--><!--pvpEquip--><div class=\"whtt-sellprice\">Sell Price: <span class=\"moneysilver\">16</span> <span class=\"moneycopper\">55</span></div></td></tr></table><!--i?253963:1:60:22-->",
+ "spells": []
+}

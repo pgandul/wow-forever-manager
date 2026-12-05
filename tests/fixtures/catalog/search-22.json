@@ -1,0 +1,644 @@
+{
+ "page": 1,
+ "pageSize": 68,
+ "maxPageSize": 100,
+ "pageCount": 1,
+ "results": [
+  {
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/item/1755?namespace=static-1.60.1_70399-forever-eu"
+   },
+   "data": {
+    "level": 27,
+    "required_level": 22,
+    "sell_price": 597,
+    "item_subclass": {
+     "name": {
+      "it_IT": "Maglia",
+      "ru_RU": "Кольчуга",
+      "en_GB": "Mail",
+      "zh_TW": "鎖甲",
+      "ko_KR": "사슬",
+      "en_US": "Mail",
+      "es_MX": "Malla",
+      "pt_BR": "Malha",
+      "es_ES": "Mallas",
+      "zh_CN": "锁甲",
+      "fr_FR": "Mailles",
+      "de_DE": "Schwere Rüstung"
+     },
+     "id": 3
+    },
+    "is_equippable": true,
+    "purchase_quantity": 1,
+    "media": {
+     "id": 1755
+    },
+    "item_class": {
+     "name": {
+      "it_IT": "Armature",
+      "ru_RU": "Доспехи",
+      "en_GB": "Armor",
+      "zh_TW": "護甲",
+      "ko_KR": "방어구",
+      "en_US": "Armor",
+      "es_MX": "Armadura",
+      "pt_BR": "Armadura",
+      "es_ES": "Armadura",
+      "zh_CN": "护甲",
+      "fr_FR": "Armure",
+      "de_DE": "Rüstung"
+     },
+     "id": 4
+    },
+    "quality": {
+     "name": {
+      "it_IT": "Scarso",
+      "ru_RU": "Низкое",
+      "en_GB": "Poor",
+      "zh_TW": "粗糙",
+      "ko_KR": "하급",
+      "en_US": "Poor",
+      "es_MX": "Pobre",
+      "pt_BR": "Inferior",
+      "es_ES": "Pobre",
+      "zh_CN": "粗糙",
+      "fr_FR": "Mauvais",
+      "de_DE": "Schlecht"
+     },
+     "type": "POOR"
+    },
+    "max_count": 0,
+    "is_stackable": false,
+    "appearances": [
+     {
+      "id": 63565
+     }
+    ],
+    "name": {
+     "it_IT": "Stivali Inanellati Rinforzati",
+     "ru_RU": "Усиленные плетеные сапоги",
+     "en_GB": "Reinforced Chain Boots",
+     "zh_TW": "強化鍊甲長靴",
+     "ko_KR": "강화된 사슬 장화",
+     "en_US": "Reinforced Chain Boots",
+     "es_MX": "Botas de anillas reforzadas",
+     "pt_BR": "Botas Encadeadas Reforçadas",
+     "es_ES": "Botas de anillas reforzadas",
+     "zh_CN": "强化链甲战靴",
+     "fr_FR": "Bottes en anneaux renforcés",
+     "de_DE": "Verstärkte Kettenstiefel"
+    },
+    "purchase_price": 2989,
+    "id": 1755,
+    "inventory_type": {
+     "name": {
+      "it_IT": "Piedi",
+      "ru_RU": "Ступни",
+      "en_GB": "Feet",
+      "zh_TW": "腳",
+      "ko_KR": "발",
+      "en_US": "Feet",
+      "es_MX": "Pies",
+      "pt_BR": "Pés",
+      "es_ES": "Pies",
+      "zh_CN": "脚",
+      "fr_FR": "Pieds",
+      "de_DE": "Füße"
+     },
+     "type": "FEET"
+    }
+   }
+  },
+  {
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/item/2141?namespace=static-1.60.1_70399-forever-eu"
+   },
+   "data": {
+    "level": 27,
+    "required_level": 22,
+    "sell_price": 1044,
+    "item_subclass": {
+     "name": {
+      "it_IT": "Cuoio",
+      "ru_RU": "Кожа",
+      "en_GB": "Leather",
+      "zh_TW": "皮甲",
+      "ko_KR": "가죽",
+      "en_US": "Leather",
+      "es_MX": "Cuero",
+      "pt_BR": "Couro",
+      "es_ES": "Cuero",
+      "zh_CN": "皮甲",
+      "fr_FR": "Cuir",
+      "de_DE": "Leder"
+     },
+     "id": 2
+    },
+    "is_equippable": true,
+    "purchase_quantity": 1,
+    "media": {
+     "id": 2141
+    },
+    "item_class": {
+     "name": {
+      "it_IT": "Armature",
+      "ru_RU": "Доспехи",
+      "en_GB": "Armor",
+      "zh_TW": "護甲",
+      "ko_KR": "방어구",
+      "en_US": "Armor",
+      "es_MX": "Armadura",
+      "pt_BR": "Armadura",
+      "es_ES": "Armadura",
+      "zh_CN": "护甲",
+      "fr_FR": "Armure",
+      "de_DE": "Rüstung"
+     },
+     "id": 4
+    },
+    "quality": {
+     "name": {
+      "it_IT": "Comune",
+      "ru_RU": "Обычное",
+      "en_GB": "Common",
+      "zh_TW": "普通",
+      "ko_KR": "일반",
+      "en_US": "Common",
+      "es_MX": "Común",
+      "pt_BR": "Comum",
+      "es_ES": "Común",
+      "zh_CN": "普通",
+      "fr_FR": "Commun",
+      "de_DE": "Verbreitet"
+     },
+     "type": "COMMON"
+    },
+    "max_count": 0,
+    "is_stackable": false,
+    "appearances": [
+     {
+      "id": 63766
+     }
+    ],
+    "name": {
+     "it_IT": "Veste di Cuoio Bollito",
+     "ru_RU": "Квирбуллийский жилет",
+     "en_GB": "Cuirboulli Vest",
+     "zh_TW": "硝化外衣",
+     "ko_KR": "통가죽 조끼",
+     "en_US": "Cuirboulli Vest",
+     "es_MX": "Jubón de cuero hervido",
+     "pt_BR": "Colete de Couro Cozido",
+     "es_ES": "Jubón de cuero cuirboulli",
+     "zh_CN": "硝化外衣",
+     "fr_FR": "Gilet en cuir bouilli",
+     "de_DE": "Weichlederweste"
+    },
+    "purchase_price": 5223,
+    "id": 2141,
+    "inventory_type": {
+     "name": {
+      "it_IT": "Torso",
+      "ru_RU": "Грудь",
+      "en_GB": "Chest",
+      "zh_TW": "胸部",
+      "ko_KR": "가슴",
+      "en_US": "Chest",
+      "es_MX": "Pecho",
+      "pt_BR": "Torso",
+      "es_ES": "Pecho",
+      "zh_CN": "胸部",
+      "fr_FR": "Torse",
+      "de_DE": "Brust"
+     },
+     "type": "CHEST"
+    }
+   }
+  },
+  {
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/item/2446?namespace=static-1.60.1_70399-forever-eu"
+   },
+   "data": {
+    "level": 27,
+    "required_level": 22,
+    "sell_price": 1236,
+    "item_subclass": {
+     "name": {
+      "it_IT": "Scudo",
+      "ru_RU": "Щит",
+      "en_GB": "Shield",
+      "zh_TW": "盾牌",
+      "ko_KR": "방패",
+      "en_US": "Shield",
+      "es_MX": "Escudo",
+      "pt_BR": "Escudo",
+      "es_ES": "Escudo",
+      "zh_CN": "盾牌",
+      "fr_FR": "Bouclier",
+      "de_DE": "Schild"
+     },
+     "id": 6
+    },
+    "is_equippable": true,
+    "purchase_quantity": 1,
+    "media": {
+     "id": 2446
+    },
+    "item_class": {
+     "name": {
+      "it_IT": "Armature",
+      "ru_RU": "Доспехи",
+      "en_GB": "Armor",
+      "zh_TW": "護甲",
+      "ko_KR": "방어구",
+      "en_US": "Armor",
+      "es_MX": "Armadura",
+      "pt_BR": "Armadura",
+      "es_ES": "Armadura",
+      "zh_CN": "护甲",
+      "fr_FR": "Armure",
+      "de_DE": "Rüstung"
+     },
+     "id": 4
+    },
+    "quality": {
+     "name": {
+      "it_IT": "Comune",
+      "ru_RU": "Обычное",
+      "en_GB": "Common",
+      "zh_TW": "普通",
+      "ko_KR": "일반",
+      "en_US": "Common",
+      "es_MX": "Común",
+      "pt_BR": "Comum",
+      "es_ES": "Común",
+      "zh_CN": "普通",
+      "fr_FR": "Commun",
+      "de_DE": "Verbreitet"
+     },
+     "type": "COMMON"
+    },
+    "max_count": 0,
+    "is_stackable": false,
+    "appearances": [
+     {
+      "id": 63916
+     }
+    ],
+    "name": {
+     "it_IT": "Scudo Aquilone",
+     "ru_RU": "Каплевидный щит",
+     "en_GB": "Kite Shield",
+     "zh_TW": "鳶盾",
+     "ko_KR": "카이트실드",
+     "en_US": "Kite Shield",
+     "es_MX": "Escudo oblongo",
+     "pt_BR": "Escudo Ogival",
+     "es_ES": "Escudo flor de cardo",
+     "zh_CN": "鸢盾",
+     "fr_FR": "Grand pavois",
+     "de_DE": "Viereckschild"
+    },
+    "purchase_price": 6182,
+    "id": 2446,
+    "inventory_type": {
+     "name": {
+      "it_IT": "Mano secondaria",
+      "ru_RU": "Левая рука",
+      "en_GB": "Off Hand",
+      "zh_TW": "副手",
+      "ko_KR": "보조장비",
+      "en_US": "Off Hand",
+      "es_MX": "Mano izquierda",
+      "pt_BR": "Mão Secundária",
+      "es_ES": "Mano secundaria",
+      "zh_CN": "副手",
+      "fr_FR": "Main gauche",
+      "de_DE": "Schildhand"
+     },
+     "type": "SHIELD"
+    }
+   }
+  },
+  {
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/item/5766?namespace=static-1.60.1_70399-forever-eu"
+   },
+   "data": {
+    "level": 27,
+    "required_level": 22,
+    "sell_price": 1338,
+    "item_subclass": {
+     "name": {
+      "it_IT": "Stoffa",
+      "ru_RU": "Ткань",
+      "en_GB": "Cloth",
+      "zh_TW": "布甲",
+      "ko_KR": "천",
+      "en_US": "Cloth",
+      "es_MX": "Tela",
+      "pt_BR": "Tecido",
+      "es_ES": "Tela",
+      "zh_CN": "布甲",
+      "fr_FR": "Tissu",
+      "de_DE": "Stoff"
+     },
+     "id": 1
+    },
+    "is_equippable": true,
+    "purchase_quantity": 1,
+    "media": {
+     "id": 5766
+    },
+    "item_class": {
+     "name": {
+      "it_IT": "Armature",
+      "ru_RU": "Доспехи",
+      "en_GB": "Armor",
+      "zh_TW": "護甲",
+      "ko_KR": "방어구",
+      "en_US": "Armor",
+      "es_MX": "Armadura",
+      "pt_BR": "Armadura",
+      "es_ES": "Armadura",
+      "zh_CN": "护甲",
+      "fr_FR": "Armure",
+      "de_DE": "Rüstung"
+     },
+     "id": 4
+    },
+    "quality": {
+     "name": {
+      "it_IT": "Pregiato",
+      "ru_RU": "Необычное",
+      "en_GB": "Uncommon",
+      "zh_TW": "優秀",
+      "ko_KR": "고급",
+      "en_US": "Uncommon",
+      "es_MX": "Inusual",
+      "pt_BR": "Incomum",
+      "es_ES": "No común",
+      "zh_CN": "优秀",
+      "fr_FR": "Inhabituel",
+      "de_DE": "Selten"
+     },
+     "type": "UNCOMMON"
+    },
+    "max_count": 0,
+    "is_stackable": false,
+    "appearances": [
+     {
+      "id": 65034
+     }
+    ],
+    "name": {
+     "it_IT": "Tonaca del Mago Minore",
+     "ru_RU": "Простое одеяние волшебника",
+     "en_GB": "Lesser Wizard's Robe",
+     "zh_TW": "次級巫師袍",
+     "ko_KR": "견습마술사 로브",
+     "en_US": "Lesser Wizard's Robe",
+     "es_MX": "Toga de zahorí inferior",
+     "pt_BR": "Veste Inferior do Teurgo",
+     "es_ES": "Toga de zahorí inferior",
+     "zh_CN": "次级巫师袍",
+     "fr_FR": "Robe de sorcier inférieur",
+     "de_DE": "Geringe Hexerrobe"
+    },
+    "purchase_price": 6691,
+    "id": 5766,
+    "inventory_type": {
+     "name": {
+      "it_IT": "Torso",
+      "ru_RU": "Грудь",
+      "en_GB": "Chest",
+      "zh_TW": "胸部",
+      "ko_KR": "가슴",
+      "en_US": "Chest",
+      "es_MX": "Pecho",
+      "pt_BR": "Torso",
+      "es_ES": "Pecho",
+      "zh_CN": "胸部",
+      "fr_FR": "Torse",
+      "de_DE": "Brust"
+     },
+     "type": "ROBE"
+    }
+   }
+  },
+  {
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/item/7958?namespace=static-1.60.1_70399-forever-eu"
+   },
+   "data": {
+    "level": 27,
+    "required_level": 22,
+    "sell_price": 2435,
+    "item_subclass": {
+     "name": {
+      "it_IT": "Ascia",
+      "ru_RU": "Топор",
+      "en_GB": "Axe",
+      "zh_TW": "斧",
+      "ko_KR": "도끼",
+      "en_US": "Axe",
+      "es_MX": "Hacha",
+      "pt_BR": "Machado",
+      "es_ES": "Hacha",
+      "zh_CN": "斧",
+      "fr_FR": "Hache",
+      "de_DE": "Axt"
+     },
+     "id": 1
+    },
+    "is_equippable": true,
+    "purchase_quantity": 1,
+    "media": {
+     "id": 7958
+    },
+    "item_class": {
+     "name": {
+      "it_IT": "Armi",
+      "ru_RU": "Оружие",
+      "en_GB": "Weapon",
+      "zh_TW": "武器",
+      "ko_KR": "무기",
+      "en_US": "Weapon",
+      "es_MX": "Arma",
+      "pt_BR": "Arma",
+      "es_ES": "Arma",
+      "zh_CN": "武器",
+      "fr_FR": "Arme",
+      "de_DE": "Waffe"
+     },
+     "id": 2
+    },
+    "quality": {
+     "name": {
+      "it_IT": "Pregiato",
+      "ru_RU": "Необычное",
+      "en_GB": "Uncommon",
+      "zh_TW": "優秀",
+      "ko_KR": "고급",
+      "en_US": "Uncommon",
+      "es_MX": "Inusual",
+      "pt_BR": "Incomum",
+      "es_ES": "No común",
+      "zh_CN": "优秀",
+      "fr_FR": "Inhabituel",
+      "de_DE": "Selten"
+     },
+     "type": "UNCOMMON"
+    },
+    "max_count": 0,
+    "is_stackable": false,
+    "appearances": [
+     {
+      "id": 65681
+     }
+    ],
+    "name": {
+     "it_IT": "Ascia da Battaglia di Bronzo",
+     "ru_RU": "Бронзовый боевой топор",
+     "en_GB": "Bronze Battle Axe",
+     "zh_TW": "青銅戰斧",
+     "ko_KR": "청동 전투도끼",
+     "en_US": "Bronze Battle Axe",
+     "es_MX": "Hacha de batalla de bronce",
+     "pt_BR": "Machado de Batalha de Bronze",
+     "es_ES": "Hacha de batalla de bronce",
+     "zh_CN": "青铜战斧",
+     "fr_FR": "Hache de guerre en bronze",
+     "de_DE": "Bronzene Streitaxt"
+    },
+    "purchase_price": 12178,
+    "id": 7958,
+    "inventory_type": {
+     "name": {
+      "it_IT": "Due mani",
+      "ru_RU": "Двуручное",
+      "en_GB": "Two-Hand",
+      "zh_TW": "雙手",
+      "ko_KR": "양손 장비",
+      "en_US": "Two-Hand",
+      "es_MX": "Dos manos",
+      "pt_BR": "Duas mãos",
+      "es_ES": "Dos manos",
+      "zh_CN": "双手",
+      "fr_FR": "Deux mains",
+      "de_DE": "Zweihändig"
+     },
+     "type": "TWOHWEAPON"
+    }
+   }
+  },
+  {
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/item/9769?namespace=static-1.60.1_70399-forever-eu"
+   },
+   "data": {
+    "level": 27,
+    "required_level": 22,
+    "sell_price": 1637,
+    "item_subclass": {
+     "name": {
+      "it_IT": "Varie",
+      "ru_RU": "Разное",
+      "en_GB": "Miscellaneous",
+      "zh_TW": "其他",
+      "ko_KR": "기타",
+      "en_US": "Miscellaneous",
+      "es_MX": "Miscelánea",
+      "pt_BR": "Diversos",
+      "es_ES": "Misceláneo",
+      "zh_CN": "其它",
+      "fr_FR": "Divers",
+      "de_DE": "Verschiedenes"
+     },
+     "id": 0
+    },
+    "is_equippable": true,
+    "purchase_quantity": 1,
+    "media": {
+     "id": 9769
+    },
+    "item_class": {
+     "name": {
+      "it_IT": "Armature",
+      "ru_RU": "Доспехи",
+      "en_GB": "Armor",
+      "zh_TW": "護甲",
+      "ko_KR": "방어구",
+      "en_US": "Armor",
+      "es_MX": "Armadura",
+      "pt_BR": "Armadura",
+      "es_ES": "Armadura",
+      "zh_CN": "护甲",
+      "fr_FR": "Armure",
+      "de_DE": "Rüstung"
+     },
+     "id": 4
+    },
+    "quality": {
+     "name": {
+      "it_IT": "Pregiato",
+      "ru_RU": "Необычное",
+      "en_GB": "Uncommon",
+      "zh_TW": "優秀",
+      "ko_KR": "고급",
+      "en_US": "Uncommon",
+      "es_MX": "Inusual",
+      "pt_BR": "Incomum",
+      "es_ES": "No común",
+      "zh_CN": "优秀",
+      "fr_FR": "Inhabituel",
+      "de_DE": "Selten"
+     },
+     "type": "UNCOMMON"
+    },
+    "max_count": 0,
+    "is_stackable": false,
+    "appearances": [
+     {
+      "id": 66013
+     }
+    ],
+    "name": {
+     "it_IT": "Ramo di Tela Verde",
+     "ru_RU": "Зеленотканная ветвь",
+     "en_GB": "Greenweave Branch",
+     "zh_TW": "綠紋樹枝",
+     "ko_KR": "초록매듭 가지",
+     "en_US": "Greenweave Branch",
+     "es_MX": "Rama de tejido verde",
+     "pt_BR": "Galho Teciverde",
+     "es_ES": "Rama de tejido verde",
+     "zh_CN": "绿纹树枝",
+     "fr_FR": "Branche en tisse-vert",
+     "de_DE": "Grünzwirnzweig"
+    },
+    "purchase_price": 6548,
+    "id": 9769,
+    "inventory_type": {
+     "name": {
+      "it_IT": "Accessorio",
+      "ru_RU": "Левая рука",
+      "en_GB": "Held In Off-hand",
+      "zh_TW": "副手物品",
+      "ko_KR": "보조장비",
+      "en_US": "Held In Off-hand",
+      "es_MX": "Sostener con la mano izquierda",
+      "pt_BR": "Empunhado na mão secundária",
+      "es_ES": "Sostener con la mano izquierda",
+      "zh_CN": "副手物品",
+      "fr_FR": "Tenu(e) en main gauche",
+      "de_DE": "In Schildhand geführt"
+     },
+     "type": "HOLDABLE"
+    }
+   }
+  }
+ ]
+}

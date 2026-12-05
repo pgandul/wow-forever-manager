@@ -1,0 +1,47 @@
+{
+    "_links": {
+        "self": {
+            "href": "https://eu.api.blizzard.com/data/wow/recipe/1353?namespace=static-1.60.1_70399-forever-eu"
+        }
+    },
+    "id": 1353,
+    "name": "Botas de cuero cosidas a mano",
+    "media": {
+        "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/media/recipe/1353?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 1353
+    },
+    "crafted_item": {
+        "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/2302?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Botas de cuero cosidas a mano",
+        "id": 2302
+    },
+    "reagents": [
+        {
+            "reagent": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/2318?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Cuero ligero",
+                "id": 2318
+            },
+            "quantity": 2
+        },
+        {
+            "reagent": {
+                "key": {
+                    "href": "https://eu.api.blizzard.com/data/wow/item/2320?namespace=static-1.60.1_70399-forever-eu"
+                },
+                "name": "Hilo burdo",
+                "id": 2320
+            },
+            "quantity": 1
+        }
+    ],
+    "crafted_quantity": {
+        "value": 1.0
+    }
+}

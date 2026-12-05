@@ -1,0 +1,7 @@
+{
+ "name": "Cobrahn's Grasp",
+ "quality": 3,
+ "icon": "inv_belt_03",
+ "tooltip": "<table><tr><td><!--nstart--><b class=\"q3\">Cobrahn's Grasp</b><!--nend--><!--ndstart--><!--ndend--><span class=\"q\"><br>Item Level <!--ilvl-->22</span><!--bo--><br>Binds when picked up<!--ue--><!--ue--><table width=\"100%\"><tr><td>Waist</td><th><!--scstart4:3--><span class=\"q1\">Mail</span><!--scend--></th></tr></table><!--rf--><span><!--amr-->107 Armor</span><br><span><!--stat4-->+7 Strength</span><br><span><!--stat3-->+3 Agility</span><!--ebstats--><!--egstats--><!--eistats--><!--nameDescStats--><!--rs--><!--e--><!--ps--><br>Durability 35 / 35</td></tr></table><table><tr><td>Requires Level <!--rlvl-->17<br><!--rr--><!--itemEffects:0--><!--pvpEquip--><!--pvpEquip--><div class=\"whtt-sellprice\">Sell Price: <span class=\"moneysilver\">6</span> <span class=\"moneycopper\">77</span></div><div class=\"whtt-extra whtt-droppedby\">Dropped by: Lord Cobrahn</div><div class=\"whtt-extra whtt-dropchance\">Drop Chance: 30.43%</div></td></tr></table>",
+ "spells": []
+}
