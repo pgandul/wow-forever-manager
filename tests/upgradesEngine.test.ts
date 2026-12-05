@@ -127,4 +127,53 @@ describe("computeUpgrades", () => {
     expect(s.soon).toEqual([]);
     expect(s.now[0]).toMatchObject({ duration: 1, untilLevel: 60 });
   });
+
+  const eqOf = (slotName: string, it: CatalogItem, inventoryType = slotName): EquippedForEngine =>
+    ({ slot: slotName, id: it.id, name: `eq-${slotName}`, inventoryType, stats: it.stats });
+
+  it("no sugiere objetos ya equipados (anillos)", () => {
+    const a = item({ int: 20, requiredLevel: 10, inventoryType: "FINGER", itemSubclass: 0 });
+    const b = item({ int: 5, requiredLevel: 10, inventoryType: "FINGER", itemSubclass: 0 });
+    const c = item({ int: 8, requiredLevel: 10, inventoryType: "FINGER", itemSubclass: 0 });
+    const s = slot(run({ equipped: [eqOf("FINGER_1", a), eqOf("FINGER_2", b)], catalog: [a, c] }), "FINGER");
+    expect(s.now.map((x) => x.id)).toEqual([c.id]);
+    expect(s.now[0].gain).toBe(3);
+  });
+
+  it("dual wield: las dagas equipadas no se sugieren y una mejor sí, también en OFF_HAND", () => {
+    const dg = (n: number) => item({ int: n, requiredLevel: 10, inventoryType: "WEAPON", itemClass: 2, itemSubclass: 15 });
+    const d1 = dg(8), d2 = dg(10), d3 = dg(11);
+    const res = run({
+      classId: 4,
+      equipped: [eqOf("MAIN_HAND", d1, "WEAPON"), eqOf("OFF_HAND", d2, "WEAPON")],
+      catalog: [d1, d2, d3],
+    });
+    expect(slot(res, "MAIN_HAND").now.map((x) => x.id)).toEqual([d3.id]);
+    expect(slot(res, "OFF_HAND").now.map((x) => x.id)).toEqual([d3.id]);
+  });
+
+  it("desempate: duración, luego ganancia desc, luego id asc", () => {
+    const a = item({ int: 10, requiredLevel: 10 });
+    const b = item({ int: 10.5, requiredLevel: 10 });
+    const c = item({ int: 10, requiredLevel: 10 });
+    const s = slot(run({ catalog: [c, b, a] }), "HEAD");
+    expect(s.now.map((x) => x.id)).toEqual([b.id, a.id, c.id]);
+  });
+
+  it("competencia nivel 40: cazador nivel 36 ve la malla en próximos con requiredLevel 40", () => {
+    const hunter: SpecWeights = { specId: 1, classId: 3, name: "H", weights: { agi: 1 } };
+    const mail = item({ stats: { agi: 10 }, requiredLevel: 30, itemSubclass: 3 });
+    const s = slot(run({ level: 36, classId: 3, spec: hunter, catalog: [mail] }), "HEAD");
+    expect(s.now).toEqual([]);
+    expect(s.soon).toHaveLength(1);
+    expect(s.soon[0]).toMatchObject({ id: mail.id, requiredLevel: 40 });
+  });
+
+  it("un anillo vacío: equipped null y la ganancia es la puntuación", () => {
+    const a = item({ int: 20, inventoryType: "FINGER", itemSubclass: 0 });
+    const c = item({ int: 8, requiredLevel: 10, inventoryType: "FINGER", itemSubclass: 0 });
+    const s = slot(run({ equipped: [eqOf("FINGER_1", a)], catalog: [c] }), "FINGER");
+    expect(s.equipped).toBeNull();
+    expect(s.now[0]).toMatchObject({ id: c.id, score: 8, gain: 8 });
+  });
 });

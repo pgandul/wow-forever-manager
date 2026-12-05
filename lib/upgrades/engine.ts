@@ -74,6 +74,7 @@ export function computeUpgrades(input: EngineInput): SlotUpgrades[] {
   const bySlot = new Map(equipped.map((e) => [e.slot, e]));
   const scoreOf = (e: EquippedForEngine | undefined, group: string) =>
     e ? scoreItem(e.stats, weightsForGroup(spec, group)) : 0;
+  const equippedIds = new Set(equipped.map((e) => e.id));
   const mainIs2H = bySlot.get("MAIN_HAND")?.inventoryType === "TWOHWEAPON";
 
   return UPGRADE_SLOTS.map(({ slot: group, label }) => {
@@ -84,7 +85,7 @@ export function computeUpgrades(input: EngineInput): SlotUpgrades[] {
     if (group === "FINGER" || group === "TRINKET") {
       const pair = [bySlot.get(`${group}_1`), bySlot.get(`${group}_2`)];
       const scored = pair.map((e) => ({ e, s: scoreOf(e, group) })).sort((a, b) => a.s - b.s);
-      shown = scored[0].e ?? scored[1].e;
+      shown = scored[0].e;
       base = scored[0].s;
     } else if (group === "MAIN_HAND") {
       shown = bySlot.get("MAIN_HAND");
@@ -101,6 +102,7 @@ export function computeUpgrades(input: EngineInput): SlotUpgrades[] {
     const weights = weightsForGroup(spec, group);
     const candidates: Candidate[] = [];
     for (const item of catalog) {
+      if (equippedIds.has(item.id)) continue;
       if (!groupsOf(item, canDualWield).includes(group)) continue;
       const min = minLevelFor(classId, item);
       if (min === null) continue;
