@@ -4,7 +4,10 @@ import { loadConfig } from "@/lib/config";
 import { createCache } from "@/lib/cache";
 import { createBlizzardClient } from "@/lib/blizzard/client";
 import { createCharacterApi } from "@/lib/blizzard/character";
-import { getItemTooltip } from "@/lib/wowhead/tooltip";
+import { getItemTooltip, fetchTooltipJson } from "@/lib/wowhead/tooltip";
+import { createCatalogStore, type CatalogStore } from "@/lib/catalog/store";
+import { createCatalogJob, type CatalogJob } from "@/lib/catalog/job";
+import { downloadCatalog } from "@/lib/catalog/download";
 import type { CharacterServiceDeps } from "@/lib/characterService";
 
 let services: CharacterServiceDeps | null = null;
@@ -17,4 +20,20 @@ export function getServices(): CharacterServiceDeps {
     services = { api, tooltip: (id) => getItemTooltip(id, { cache }) };
   }
   return services;
+}
+
+let catalog: { store: CatalogStore; job: CatalogJob } | null = null;
+
+export function getCatalog(): { store: CatalogStore; job: CatalogJob } {
+  if (!catalog) {
+    const cfg = loadConfig();
+    const store = createCatalogStore(path.join(cfg.dataDir, "catalog.sqlite"));
+    const client = createBlizzardClient(cfg);
+    const job = createCatalogJob({
+      store,
+      run: (onProgress) => downloadCatalog({ client, fetchTooltip: (id) => fetchTooltipJson(id), onProgress }),
+    });
+    catalog = { store, job };
+  }
+  return catalog;
 }
