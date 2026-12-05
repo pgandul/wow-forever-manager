@@ -51,7 +51,8 @@ export function getUpgradeServices(): UpgradeServiceDeps {
       api: createCharacterApi(client, cache),
       extras: createProfileExtrasApi(client, cache),
       catalog: getCatalog().store,
-      equippedStats: (id) => cached(cache, `wh:stats:${id}`, null, async () => parseItemStats(await fetchTooltipJson(id))),
+      // Subir la versión de la clave cuando cambie la salida de parseItemStats.
+      equippedStats: (id) => cached(cache, `wh:stats:v2:${id}`, null, async () => parseItemStats(await fetchTooltipJson(id))),
     };
   }
   return upgrades;

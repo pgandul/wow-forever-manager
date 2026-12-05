@@ -47,23 +47,42 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
 
   // 1. Objetos por nivel requerido (un error aquí aborta la descarga)
   const byId = new Map<number, CatalogItem>();
-  for (let lvl = 1; lvl <= maxLevel; lvl++) {
+  // Blizzard recorta la búsqueda a 1000 resultados; si ocurre, se repite el nivel por calidad.
+  const QUALITIES = ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"];
+  const search = async (base: string) => {
+    const found: SearchResult["data"][] = [];
+    let capped = false;
     for (let page = 1; ; page++) {
-      const res = await client.fetchJson<SearchPage>(
-        `/data/wow/search/item?required_level=${lvl}&is_equippable=true&orderby=id&_page=${page}`, "static",
-      );
-      if (res.resultCountCapped) log(`nivel ${lvl}: resultados recortados por Blizzard`);
-      for (const { data: d } of res.results) {
-        if (!d.is_equippable || d.quality.type === "POOR" || EXCLUDED_INVENTORY.has(d.inventory_type.type)) continue;
-        if (d.required_level <= PLACEHOLDER_MAX_REQUIRED_LEVEL && d.level > PLACEHOLDER_MIN_ITEM_LEVEL) continue;
-        byId.set(d.id, {
-          id: d.id, name: d.name.es_ES ?? d.name.en_US ?? `#${d.id}`, icon: null, quality: d.quality.type,
-          itemLevel: d.level, requiredLevel: d.required_level, inventoryType: d.inventory_type.type,
-          itemClass: d.item_class.id, itemSubclass: d.item_subclass.id, stats: {}, drop: null, randomEnchant: false,
-          classes: null,
-        });
-      }
+      const res = await client.fetchJson<SearchPage>(`${base}&orderby=id&_page=${page}`, "static");
+      if (res.resultCountCapped) capped = true;
+      for (const { data } of res.results) found.push(data);
       if (page >= (res.pageCount ?? 1)) break;
+    }
+    return { found, capped };
+  };
+  const add = (list: SearchResult["data"][]) => {
+    for (const d of list) {
+      if (!d.is_equippable || d.quality.type === "POOR" || EXCLUDED_INVENTORY.has(d.inventory_type.type)) continue;
+      if (d.required_level <= PLACEHOLDER_MAX_REQUIRED_LEVEL && d.level > PLACEHOLDER_MIN_ITEM_LEVEL) continue;
+      byId.set(d.id, {
+        id: d.id, name: d.name.es_ES ?? d.name.en_US ?? `#${d.id}`, icon: null, quality: d.quality.type,
+        itemLevel: d.level, requiredLevel: d.required_level, inventoryType: d.inventory_type.type,
+        itemClass: d.item_class.id, itemSubclass: d.item_subclass.id, stats: {}, drop: null, randomEnchant: false,
+        classes: null,
+      });
+    }
+  };
+  for (let lvl = 1; lvl <= maxLevel; lvl++) {
+    const base = `/data/wow/search/item?required_level=${lvl}&is_equippable=true`;
+    const plain = await search(base);
+    if (!plain.capped) {
+      add(plain.found);
+    } else {
+      for (const quality of QUALITIES) {
+        const r = await search(`${base}&quality.type=${quality}`);
+        if (r.capped) log(`nivel ${lvl}, calidad ${quality}: resultados recortados por Blizzard`);
+        add(r.found);
+      }
     }
     report({ phase: "items", done: lvl, total: maxLevel });
   }

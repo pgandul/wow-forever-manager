@@ -68,6 +68,58 @@ describe("downloadCatalog", () => {
     expect(items.map((i) => i.id)).toEqual([900002, 900003]);
   });
 
+  describe("recorte de Blizzard (1000 resultados)", () => {
+    const base = (search22.results as { data: { id: number } }[]).find((r) => r.data.id === 2141)!;
+    const mk = (id: number, quality: string) => {
+      const r = structuredClone(base) as { data: { id: number; quality: { type: string }; required_level: number; level: number } };
+      r.data.id = id; r.data.quality.type = quality; r.data.required_level = 60; r.data.level = 60;
+      return r;
+    };
+    const plain = "/data/wow/search/item?required_level=60&is_equippable=true&orderby=id&_page=1";
+    const q = (quality: string, page = 1) =>
+      `/data/wow/search/item?required_level=60&is_equippable=true&quality.type=${quality}&orderby=id&_page=${page}`;
+    const lvl2 = "/data/wow/search/item?required_level=2&is_equippable=true&orderby=id&_page=1";
+    const page = (results: unknown[], over: object = {}) => ({ ...EMPTY, pageCount: 1, results, ...over });
+
+    it("divide por calidad cuando el nivel viene recortado y no pierde objetos", async () => {
+      const client = makeClient({
+        [lvl2]: EMPTY,
+        [plain]: page([mk(100, "COMMON")], { resultCountCapped: true }),
+        [q("COMMON")]: page([mk(100, "COMMON")]),
+        [q("UNCOMMON")]: page([mk(101, "UNCOMMON")]),
+        [q("RARE")]: page([mk(102, "RARE")], { pageCount: 2 }),
+        [q("RARE", 2)]: page([mk(103, "RARE"), mk(102, "RARE")]),
+        [q("EPIC")]: page([mk(104, "EPIC")]),
+        [q("LEGENDARY")]: page([mk(105, "LEGENDARY")]),
+      });
+      const log = vi.fn();
+      const progress = vi.fn();
+      const { items } = await downloadCatalog({ client, fetchTooltip: async () => null, maxLevel: 60, log, onProgress: progress });
+      expect(items.map((i) => i.id)).toEqual([100, 101, 102, 103, 104, 105]);
+      for (const quality of ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]) {
+        expect(client.fetchJson).toHaveBeenCalledWith(q(quality), "static");
+      }
+      expect(client.fetchJson).toHaveBeenCalledWith(q("RARE", 2), "static");
+      expect(client.fetchJson).not.toHaveBeenCalledWith(q("POOR"), "static");
+      expect(log.mock.calls.filter(([m]) => /recortados/.test(m))).toEqual([]);
+    });
+
+    it("avisa si una calidad sigue recortada y conserva lo recibido", async () => {
+      const client = makeClient({
+        [lvl2]: EMPTY,
+        [plain]: page([mk(100, "COMMON")], { resultCountCapped: true }),
+        [q("COMMON")]: page([mk(100, "COMMON")]),
+        [q("EPIC")]: page([mk(104, "EPIC")], { resultCountCapped: true }),
+      });
+      const log = vi.fn();
+      const { items } = await downloadCatalog({ client, fetchTooltip: async () => null, maxLevel: 60, log });
+      expect(items.map((i) => i.id)).toEqual([100, 104]);
+      expect(log.mock.calls.filter(([m]) => /recortados/.test(m))).toEqual([
+        ["nivel 60, calidad EPIC: resultados recortados por Blizzard"],
+      ]);
+    });
+  });
+
   it("aborta si falla la búsqueda de Blizzard", async () => {
     const client = makeClient({
       "/data/wow/search/item?required_level=1&is_equippable=true&orderby=id&_page=1": new UpstreamError("boom", 503),
