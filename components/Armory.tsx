@@ -9,6 +9,7 @@ import RecentChips from "@/components/RecentChips";
 import CharacterHeader from "@/components/CharacterHeader";
 import PaperDoll, { PaperDollSkeleton } from "@/components/PaperDoll";
 import ExportModal from "@/components/ExportModal";
+import UpgradesPanel from "@/components/UpgradesPanel";
 
 type State =
   | { kind: "idle" }
@@ -26,6 +27,7 @@ export default function Armory() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [recent, setRecent] = useState<RecentEntry[]>([]);
   const [exporting, setExporting] = useState(false);
+  const [tab, setTab] = useState<"equipo" | "mejoras">("equipo");
   const requestId = useRef(0);
 
   useEffect(() => setRecent(loadRecent(safeLocalStorage())), []);
@@ -34,6 +36,7 @@ export default function Armory() {
     async (slug: string) => {
       const id = ++requestId.current;
       setState({ kind: "loading", slug });
+      setTab("equipo");
       if (params.get("c") !== slug) router.replace(`/?c=${encodeURIComponent(slug)}`, { scroll: false });
       try {
         const res = await fetch(`/api/character/${encodeURIComponent(slug)}`);
@@ -103,8 +106,19 @@ export default function Armory() {
         )}
         {state.kind === "ready" && (
           <>
-            <CharacterHeader view={state.view} />
-            <PaperDoll view={state.view} onExport={() => setExporting(true)} />
+            <CharacterHeader view={state.view}>
+              <nav className="tabs" role="tablist">
+                <button type="button" role="tab" aria-selected={tab === "equipo"} className={tab === "equipo" ? "active" : ""}
+                  onClick={() => setTab("equipo")}>Equipo</button>
+                <button type="button" role="tab" aria-selected={tab === "mejoras"} className={tab === "mejoras" ? "active" : ""}
+                  onClick={() => setTab("mejoras")}>Mejoras</button>
+              </nav>
+            </CharacterHeader>
+            {tab === "equipo" ? (
+              <PaperDoll view={state.view} onExport={() => setExporting(true)} />
+            ) : (
+              <UpgradesPanel slug={state.view.slug} />
+            )}
             {exporting && <ExportModal view={state.view} onClose={() => setExporting(false)} />}
           </>
         )}
