@@ -1,0 +1,7 @@
+{
+ "name": "Garra de Cobrahn",
+ "quality": 3,
+ "icon": "inv_belt_03",
+ "tooltip": "<table><tr><td><!--nstart--><b class=\"q3\">Garra de Cobrahn</b><!--nend--><!--ndstart--><!--ndend--><span class=\"q\"><br>Nivel de objeto <!--ilvl-->22</span><!--bo--><br>Se liga al recogerlo<!--ue--><!--ue--><table width=\"100%\"><tr><td>Cintura</td><th><!--scstart4:3--><span class=\"q1\">Malla</span><!--scend--></th></tr></table><!--rf--><span><!--amr-->107 armadura</span><br><span><!--stat4-->+7 fuerza</span><br><span><!--stat3-->+3 agilidad</span><!--ebstats--><!--egstats--><!--eistats--><!--nameDescStats--><!--rs--><!--e--><!--ps--><br>Durabilidad 35 / 35</td></tr></table><table><tr><td>Necesitas ser de nivel <!--rlvl-->17<br><!--rr--><!--itemEffects:0--><!--pvpEquip--><!--pvpEquip--><div class=\"whtt-sellprice\">Precio de venta: <span class=\"moneysilver\">6</span> <span class=\"moneycopper\">77</span></div><div class=\"whtt-extra whtt-droppedby\">Botín de: Lord Cobrahn</div><div class=\"whtt-extra whtt-dropchance\">Probabilidad de Botín: 30.43%</div></td></tr></table>",
+ "spells": []
+}

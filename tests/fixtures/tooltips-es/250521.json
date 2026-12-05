@@ -1,0 +1,7 @@
+{
+ "name": "Camisa de anillas bañada en plata de acólito",
+ "quality": 3,
+ "icon": "inv_chest_chain_08",
+ "tooltip": "<table><tr><td><!--nstart--><b class=\"q3\">Camisa de anillas bañada en plata de acólito</b><!--nend--><!--ndstart--><!--ndend--><span class=\"q\"><br>Nivel de objeto <!--ilvl-->27</span><!--bo--><br>Se liga al recogerlo<!--ue--><!--ue--><table width=\"100%\"><tr><td>Pecho</td><th><!--scstart4:3--><span class=\"q1\">Malla</span><!--scend--></th></tr></table><!--rf--><span><!--amr-->208 armadura</span><br><span><!--stat7-->+6 aguante</span><br><span><!--stat5-->+7 intelecto</span><!--ebstats--><!--egstats--><!--eistats--><!--nameDescStats--><!--rs--><!--e--><!--ps--><br>Durabilidad 110 / 110</td></tr></table><table><tr><td>Necesitas ser de nivel <!--rlvl-->22<br><!--rr--><span class=\"q2\">Equipar: Aumenta hasta <span><!--rtg41-->22</span> p. la sanación realizada y hasta <span><!--rtg42-->7</span> p. el daño infligido con todos los hechizos y efectos mágicos.</span><!--itemEffects:1--><br><!--pvpEquip--><!--pvpEquip--><div class=\"whtt-sellprice\">Precio de venta: <span class=\"moneysilver\">24</span> <span class=\"moneycopper\">91</span></div></td></tr></table><!--i?250521:1:60:22-->",
+ "spells": []
+}

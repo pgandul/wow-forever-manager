@@ -1,0 +1,9 @@
+{
+ "name": "Lord Cobrahn",
+ "tooltip": "<table>\n    <tr><td><b class=\"q\">Lord Cobrahn</b></td></tr>\n<tr><td>Noble del Colmillo</td></tr><tr><td>Nivel 20 Humanoide (Élite)</td></tr></table>\n",
+ "map": {
+  "zone": 718,
+  "coords": {}
+ },
+ "completion_category": 7
+}
