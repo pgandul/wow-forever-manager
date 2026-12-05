@@ -22,10 +22,16 @@ export function iconUrl(icon: string): string {
   return `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
 }
 
-/** JSON del tooltip de Wowhead Forever, o null si falla (red, timeout o respuesta no OK). */
-export async function fetchTooltipJson(id: number, fetchFn: typeof fetch = fetch): Promise<unknown | null> {
+/** Wowhead Forever tooltip JSON ("item" or "zone"), or null on any failure. `locale: "es"` → Spanish text. */
+export async function fetchWowheadTooltip(
+  kind: "item" | "zone",
+  id: number,
+  opts: { locale?: "es"; fetchFn?: typeof fetch } = {},
+): Promise<unknown | null> {
+  const fetchFn = opts.fetchFn ?? fetch;
+  const qs = opts.locale === "es" ? "?locale=6" : "";
   try {
-    const res = await fetchFn(`https://nether.wowhead.com/forever/tooltip/item/${id}`, {
+    const res = await fetchFn(`https://nether.wowhead.com/forever/tooltip/${kind}/${id}${qs}`, {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(5000),
     });
@@ -34,6 +40,10 @@ export async function fetchTooltipJson(id: number, fetchFn: typeof fetch = fetch
   } catch {
     return null;
   }
+}
+
+export async function fetchTooltipJson(id: number, fetchFn: typeof fetch = fetch): Promise<unknown | null> {
+  return fetchWowheadTooltip("item", id, { fetchFn });
 }
 
 export async function getItemTooltip(

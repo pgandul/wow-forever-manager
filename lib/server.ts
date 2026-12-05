@@ -11,6 +11,8 @@ import { downloadCatalog } from "@/lib/catalog/download";
 import type { CharacterServiceDeps } from "@/lib/characterService";
 import { parseItemStats } from "@/lib/catalog/tooltipStats";
 import type { UpgradeServiceDeps } from "@/lib/upgrades/service";
+import { loadItemTooltipLines } from "@/lib/wowhead/itemTooltip";
+import type { TooltipLine } from "@/lib/wowhead/tooltipLines";
 
 let services: CharacterServiceDeps | null = null;
 
@@ -56,4 +58,15 @@ export function getUpgradeServices(): UpgradeServiceDeps {
     };
   }
   return upgrades;
+}
+
+let tooltipService: { lines: (id: number) => Promise<TooltipLine[] | null> } | null = null;
+
+export function getTooltipService(): { lines: (id: number) => Promise<TooltipLine[] | null> } {
+  if (!tooltipService) {
+    const cfg = loadConfig();
+    const cache = createCache(path.join(cfg.dataDir, "cache.sqlite"));
+    tooltipService = { lines: (id) => loadItemTooltipLines(id, { cache }) };
+  }
+  return tooltipService;
 }
