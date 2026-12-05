@@ -1,12 +1,15 @@
 import type { BlizzardClient } from "@/lib/blizzard/client";
 import type { CatalogItem, RecipeRow } from "@/lib/catalog/types";
 import { parseItemStats } from "@/lib/catalog/tooltipStats";
+import { DUNGEONS } from "@/lib/dungeons/dungeons";
+import { parseZoneTooltip, type ZoneInfo } from "@/lib/wowhead/zone";
 
-export type Phase = "items" | "tooltips" | "recipes";
+export type Phase = "items" | "tooltips" | "recipes" | "zones";
 export interface Progress { phase: Phase; done: number; total: number }
 export interface DownloadDeps {
   client: BlizzardClient;
   fetchTooltip: (id: number) => Promise<unknown | null>;
+  fetchZone?: (id: number) => Promise<unknown | null>;
   onProgress?: (p: Progress) => void;
   log?: (msg: string) => void;
   concurrency?: number;
@@ -38,7 +41,7 @@ async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>)
   }));
 }
 
-export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: CatalogItem[]; recipes: RecipeRow[] }> {
+export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: CatalogItem[]; recipes: RecipeRow[]; zones: ZoneInfo[] }> {
   const { client, fetchTooltip } = deps;
   const report = deps.onProgress ?? (() => {});
   const log = deps.log ?? ((m: string) => console.warn("[catalog]", m));
@@ -157,5 +160,23 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
     report({ phase: "recipes", done: ++done, total: refs.length });
   });
   recipes.sort((a, b) => a.recipeId - b.recipeId);
-  return { items, recipes };
+
+  // 4. Zone tooltips for the curated dungeons (failures are logged and skipped)
+  const zones: ZoneInfo[] = [];
+  if (deps.fetchZone) {
+    const fetchZone = deps.fetchZone;
+    done = 0;
+    await pool(DUNGEONS, size, async ({ zoneId }) => {
+      try {
+        const zone = parseZoneTooltip(zoneId, await fetchZone(zoneId));
+        if (zone) zones.push(zone);
+        else log(`zone ${zoneId} unavailable`);
+      } catch (err) {
+        log(`zone ${zoneId}: ${(err as Error).message}`);
+      }
+      report({ phase: "zones", done: ++done, total: DUNGEONS.length });
+    });
+    zones.sort((a, b) => a.id - b.id);
+  }
+  return { items, recipes, zones };
 }

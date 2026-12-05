@@ -2,13 +2,15 @@ import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
 import type { CatalogItem, RecipeRow } from "@/lib/catalog/types";
+import type { ZoneInfo } from "@/lib/wowhead/zone";
 
 export interface CatalogInfo { downloadedAt: string; itemCount: number }
 export interface CatalogStore {
   info(): CatalogInfo | null;
   items(): CatalogItem[];
   recipesByItem(): Map<number, RecipeRow[]>;
-  replaceAll(items: CatalogItem[], recipes: RecipeRow[], downloadedAt: string): void;
+  zones(): Map<number, ZoneInfo>;
+  replaceAll(items: CatalogItem[], recipes: RecipeRow[], downloadedAt: string, zones?: ZoneInfo[]): void;
 }
 
 interface ItemRow {
@@ -25,7 +27,7 @@ export function createCatalogStore(file: string): CatalogStore {
   const cols = db.prepare("PRAGMA table_info(items)").all() as { name: string }[];
   if (cols.length > 0 && !cols.some((c) => c.name === "classes_json")) {
     // Esquema antiguo: el catálogo se puede volver a descargar
-    db.exec("DROP TABLE IF EXISTS items; DROP TABLE IF EXISTS recipes; DROP TABLE IF EXISTS meta;");
+    db.exec("DROP TABLE IF EXISTS items; DROP TABLE IF EXISTS recipes; DROP TABLE IF EXISTS meta; DROP TABLE IF EXISTS zones;");
   }
   db.exec(`
     CREATE TABLE IF NOT EXISTS items (
@@ -35,15 +37,18 @@ export function createCatalogStore(file: string): CatalogStore {
     CREATE TABLE IF NOT EXISTS recipes (
       recipe_id INTEGER PRIMARY KEY, profession_id INTEGER NOT NULL, profession_name TEXT NOT NULL,
       item_id INTEGER NOT NULL, reagents_json TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS zones (id INTEGER PRIMARY KEY, name TEXT NOT NULL, type TEXT, levels TEXT, territory TEXT, location TEXT);
     CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   `);
   const insItem = db.prepare(`INSERT INTO items VALUES (@id, @name_es, @item_level, @required_level, @inventory_type,
     @item_class, @item_subclass, @quality, @icon, @stats_json, @drop_npc, @drop_chance, @random_enchant, @classes_json)`);
   const insRecipe = db.prepare("INSERT INTO recipes VALUES (@recipe_id, @profession_id, @profession_name, @item_id, @reagents_json)");
+  const insZone = db.prepare("INSERT INTO zones VALUES (@id, @name, @type, @levels, @territory, @location)");
   const setMeta = db.prepare("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value");
 
-  const replace = db.transaction((items: CatalogItem[], recipes: RecipeRow[], downloadedAt: string) => {
-    db.exec("DELETE FROM items; DELETE FROM recipes;");
+  const replace = db.transaction((items: CatalogItem[], recipes: RecipeRow[], downloadedAt: string, zones: ZoneInfo[]) => {
+    db.exec("DELETE FROM items; DELETE FROM recipes; DELETE FROM zones;");
+    for (const z of zones) insZone.run(z);
     for (const i of items) {
       insItem.run({
         id: i.id, name_es: i.name, item_level: i.itemLevel, required_level: i.requiredLevel, inventory_type: i.inventoryType,
@@ -90,6 +95,9 @@ export function createCatalogStore(file: string): CatalogStore {
       }
       return map;
     },
-    replaceAll: (items, recipes, downloadedAt) => replace(items, recipes, downloadedAt),
+    zones() {
+      return new Map((db.prepare("SELECT * FROM zones").all() as ZoneInfo[]).map((z) => [z.id, z]));
+    },
+    replaceAll: (items, recipes, downloadedAt, zones = []) => replace(items, recipes, downloadedAt, zones),
   };
 }

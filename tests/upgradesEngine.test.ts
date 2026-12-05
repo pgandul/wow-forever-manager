@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { computeUpgrades, type EngineInput, type EquippedForEngine } from "@/lib/upgrades/engine";
 import type { CatalogItem } from "@/lib/catalog/types";
+import type { ZoneInfo } from "@/lib/wowhead/zone";
 import type { SpecWeights } from "@/lib/upgrades/weights";
 
 const SPEC: SpecWeights = { specId: 6, classId: 8, name: "Test", weights: { int: 1 } };
@@ -114,12 +115,21 @@ describe("computeUpgrades", () => {
     const other = item({ int: 11, requiredLevel: 10, inventoryType: "FEET" });
     const res = run({
       catalog: [dropped, crafted, other],
-      recipes: new Map([[crafted.id, [{ profession: "Sastrería", known: true }]]]),
+      recipes: new Map([[crafted.id, [{ profession: "Sastrería", known: true, reagents: [{ name: "Hilo", quantity: 2 }] }]]]),
     });
-    expect(slot(res, "HEAD").now[0].sources).toEqual([{ kind: "drop", npc: "Lord Cobrahn", chance: 30.43 }]);
-    expect(slot(res, "HANDS").now[0].sources).toEqual([{ kind: "craft", profession: "Sastrería", known: true }]);
+    expect(slot(res, "HEAD").now[0].sources).toEqual([{ kind: "drop", npc: "Lord Cobrahn", chance: 30.43, zone: null }]);
+    expect(slot(res, "HANDS").now[0].sources).toEqual([
+      { kind: "craft", profession: "Sastrería", known: true, reagents: [{ name: "Hilo", quantity: 2 }] },
+    ]);
     expect(slot(res, "FEET").now[0].sources).toEqual([{ kind: "other" }]);
     expect(slot(res, "FEET").now[0].wowheadUrl).toBe(`https://www.wowhead.com/forever/item=${other.id}`);
+  });
+
+  it("drop source carries the zone of the boss when bossZones has it", () => {
+    const wailing: ZoneInfo = { id: 718, name: "Wailing Caverns", type: "Dungeon", levels: "17-27", territory: null, location: null };
+    const dropped = item({ int: 11, requiredLevel: 10, drop: { npc: "Lord Cobrahn", chance: 30.43 } });
+    const res = run({ catalog: [dropped], bossZones: new Map([["Lord Cobrahn", wailing]]) });
+    expect(slot(res, "HEAD").now[0].sources).toEqual([{ kind: "drop", npc: "Lord Cobrahn", chance: 30.43, zone: wailing }]);
   });
 
   it("nivel 60: sin próximos", () => {

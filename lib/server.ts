@@ -4,56 +4,71 @@ import { loadConfig } from "@/lib/config";
 import { createCache, cached } from "@/lib/cache";
 import { createBlizzardClient } from "@/lib/blizzard/client";
 import { createCharacterApi, createProfileExtrasApi } from "@/lib/blizzard/character";
-import { getItemTooltip, fetchTooltipJson } from "@/lib/wowhead/tooltip";
+import { getItemTooltip, fetchTooltipJson, fetchWowheadTooltip } from "@/lib/wowhead/tooltip";
 import { createCatalogStore, type CatalogStore } from "@/lib/catalog/store";
 import { createCatalogJob, type CatalogJob } from "@/lib/catalog/job";
 import { downloadCatalog } from "@/lib/catalog/download";
 import type { CharacterServiceDeps } from "@/lib/characterService";
 import { parseItemStats } from "@/lib/catalog/tooltipStats";
 import type { UpgradeServiceDeps } from "@/lib/upgrades/service";
+import { loadItemTooltipLines } from "@/lib/wowhead/itemTooltip";
+import type { TooltipLine } from "@/lib/wowhead/tooltipLines";
 
-let services: CharacterServiceDeps | null = null;
+/**
+ * Process-wide singletons kept on globalThis: Next dev re-evaluates this module when it compiles a new
+ * route, which would otherwise orphan a running catalog download and allow a second concurrent one.
+ */
+const registry = globalThis as typeof globalThis & { __wowfServices?: Map<string, unknown> };
+function singleton<T>(key: string, create: () => T): T {
+  const map = (registry.__wowfServices ??= new Map<string, unknown>());
+  if (!map.has(key)) map.set(key, create());
+  return map.get(key) as T;
+}
 
 export function getServices(): CharacterServiceDeps {
-  if (!services) {
+  return singleton("services", () => {
     const cfg = loadConfig();
     const cache = createCache(path.join(cfg.dataDir, "cache.sqlite"));
     const api = createCharacterApi(createBlizzardClient(cfg), cache);
-    services = { api, tooltip: (id) => getItemTooltip(id, { cache }) };
-  }
-  return services;
+    return { api, tooltip: (id: number) => getItemTooltip(id, { cache }) };
+  });
 }
 
-let catalog: { store: CatalogStore; job: CatalogJob } | null = null;
-
 export function getCatalog(): { store: CatalogStore; job: CatalogJob } {
-  if (!catalog) {
+  return singleton("catalog", () => {
     const cfg = loadConfig();
     const store = createCatalogStore(path.join(cfg.dataDir, "catalog.sqlite"));
     const client = createBlizzardClient(cfg);
     const job = createCatalogJob({
       store,
-      run: (onProgress) => downloadCatalog({ client, fetchTooltip: (id) => fetchTooltipJson(id), onProgress }),
+      run: (onProgress) => downloadCatalog({
+        client, fetchTooltip: (id) => fetchTooltipJson(id), onProgress,
+        fetchZone: (id) => fetchWowheadTooltip("zone", id, { locale: "es" }),
+      }),
     });
-    catalog = { store, job };
-  }
-  return catalog;
+    return { store, job };
+  });
 }
 
-let upgrades: UpgradeServiceDeps | null = null;
-
 export function getUpgradeServices(): UpgradeServiceDeps {
-  if (!upgrades) {
+  return singleton("upgrades", (): UpgradeServiceDeps => {
     const cfg = loadConfig();
     const cache = createCache(path.join(cfg.dataDir, "cache.sqlite"));
     const client = createBlizzardClient(cfg);
-    upgrades = {
+    return {
       api: createCharacterApi(client, cache),
       extras: createProfileExtrasApi(client, cache),
       catalog: getCatalog().store,
       // Subir la versión de la clave cuando cambie la salida de parseItemStats.
       equippedStats: (id) => cached(cache, `wh:stats:v2:${id}`, null, async () => parseItemStats(await fetchTooltipJson(id))),
     };
-  }
-  return upgrades;
+  });
+}
+
+export function getTooltipService(): { lines: (id: number) => Promise<TooltipLine[] | null> } {
+  return singleton("tooltips", () => {
+    const cfg = loadConfig();
+    const cache = createCache(path.join(cfg.dataDir, "cache.sqlite"));
+    return { lines: (id: number) => loadItemTooltipLines(id, { cache }) };
+  });
 }

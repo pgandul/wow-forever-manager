@@ -1,0 +1,7 @@
+{
+ "name": "Daga arrojadiza pesada",
+ "quality": 1,
+ "icon": "inv_throwingknife_03",
+ "tooltip": "<table><tr><td><!--nstart--><b class=\"q1\">Daga arrojadiza pesada</b><!--nend--><!--ndstart--><!--ndend--><span class=\"q\"><br>Nivel de objeto <!--ilvl-->27</span><!--bo--><!--ue--><!--ue--><table width=\"100%\"><tr><td>Arma arrojadiza</td><th><!--scstart2:16--><span class=\"q1\">Arrojadizas</span><!--scend--></th></tr></table><!--rf--><table width=\"100%\"><tr>\n    <td><span><!--dmg-->17 - 32 Daño</span></td>\n    <th>Velocidad <!--spd-->2.10</th>\n</tr></table><!--dps-->(11.67 daño por segundo)<!--ebstats--><!--egstats--><!--eistats--><!--nameDescStats--><!--rs--><!--e--><!--ps--></td></tr></table><table><tr><td>Necesitas ser de nivel <!--rlvl-->22<br><!--rr--><!--itemEffects:0--><!--pvpEquip--><!--pvpEquip--><div class=\"whtt-sellprice\">Precio de venta: <span class=\"moneysilver\">15</span> <span class=\"moneycopper\">18</span></div></td></tr></table>",
+ "spells": []
+}

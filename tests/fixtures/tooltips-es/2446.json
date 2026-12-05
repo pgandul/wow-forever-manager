@@ -1,0 +1,7 @@
+{
+ "name": "Escudo flor de cardo",
+ "quality": 1,
+ "icon": "inv_shield_06",
+ "tooltip": "<table><tr><td><!--nstart--><b class=\"q1\">Escudo flor de cardo</b><!--nend--><!--ndstart--><!--ndend--><span class=\"q\"><br>Nivel de objeto <!--ilvl-->27</span><!--bo--><!--ue--><!--ue--><table width=\"100%\"><tr><td>Mano secundaria</td><th><!--scstart4:6--><span class=\"q1\">Escudo</span><!--scend--></th></tr></table><!--rf--><span><!--amr-->491 armadura</span><br>9 bloqueo<!--ebstats--><!--egstats--><!--eistats--><!--nameDescStats--><!--rs--><!--e--><!--ps--><br>Durabilidad 80 / 80</td></tr></table><table><tr><td>Necesitas ser de nivel <!--rlvl-->22<br><!--rr--><!--itemEffects:0--><!--pvpEquip--><!--pvpEquip--><div class=\"whtt-sellprice\">Precio de venta: <span class=\"moneysilver\">12</span> <span class=\"moneycopper\">36</span></div></td></tr></table>",
+ "spells": []
+}

@@ -3,10 +3,11 @@ import { weightsForGroup, type SpecWeights } from "@/lib/upgrades/weights";
 import { DUAL_WIELD_CLASSES, ENHANCEMENT_SPEC_ID, minLevelFor } from "@/lib/upgrades/proficiency";
 import { scoreItem } from "@/lib/upgrades/score";
 import { iconUrl } from "@/lib/wowhead/tooltip";
+import type { ZoneInfo } from "@/lib/wowhead/zone";
 
 export type Source =
-  | { kind: "drop"; npc: string; chance: number | null }
-  | { kind: "craft"; profession: string; known: boolean }
+  | { kind: "drop"; npc: string; chance: number | null; zone: ZoneInfo | null }
+  | { kind: "craft"; profession: string; known: boolean; reagents: { name: string; quantity: number }[] }
   | { kind: "other" };
 
 export interface Suggestion {
@@ -20,10 +21,11 @@ export interface SlotUpgrades {
 }
 
 export interface EquippedForEngine { slot: string; id: number; name: string; inventoryType: string | null; stats: ItemStats }
-export interface RecipeInfo { profession: string; known: boolean }
+export interface RecipeInfo { profession: string; known: boolean; reagents: { name: string; quantity: number }[] }
 export interface EngineInput {
   level: number; classId: number; spec: SpecWeights; equipped: EquippedForEngine[];
   catalog: CatalogItem[]; recipes: Map<number, RecipeInfo[]>;
+  bossZones?: Map<string, ZoneInfo>;
 }
 
 export const UPGRADE_SLOTS: { slot: string; label: string }[] = [
@@ -61,15 +63,16 @@ function groupsOf(item: CatalogItem, canDualWield: boolean): string[] {
   return item.inventoryType === "WEAPON" && canDualWield ? [g, "OFF_HAND"] : [g];
 }
 
-function sources(item: CatalogItem, recipes: Map<number, RecipeInfo[]>): Source[] {
+function sources(item: CatalogItem, recipes: Map<number, RecipeInfo[]>, bossZones: Map<string, ZoneInfo>): Source[] {
   const out: Source[] = [];
-  if (item.drop) out.push({ kind: "drop", npc: item.drop.npc, chance: item.drop.chance });
-  for (const r of recipes.get(item.id) ?? []) out.push({ kind: "craft", profession: r.profession, known: r.known });
+  if (item.drop) out.push({ kind: "drop", npc: item.drop.npc, chance: item.drop.chance, zone: bossZones.get(item.drop.npc) ?? null });
+  for (const r of recipes.get(item.id) ?? []) out.push({ kind: "craft", profession: r.profession, known: r.known, reagents: r.reagents });
   return out.length ? out : [{ kind: "other" }];
 }
 
 export function computeUpgrades(input: EngineInput): SlotUpgrades[] {
   const { level, classId, spec, equipped, catalog, recipes } = input;
+  const bossZones = input.bossZones ?? new Map<string, ZoneInfo>();
   const canDualWield = DUAL_WIELD_CLASSES.includes(classId) || spec.specId === ENHANCEMENT_SPEC_ID;
   const bySlot = new Map(equipped.map((e) => [e.slot, e]));
   const scoreOf = (e: EquippedForEngine | undefined, group: string) =>
@@ -133,7 +136,7 @@ export function computeUpgrades(input: EngineInput): SlotUpgrades[] {
       return {
         id: c.item.id, name: c.item.name, iconUrl: c.item.icon ? iconUrl(c.item.icon) : null, quality: c.item.quality,
         itemLevel: c.item.itemLevel, requiredLevel: c.effReq, score: round1(c.value), gain: round1(c.value - base),
-        duration: d.duration, untilLevel: d.until, sources: sources(c.item, recipes), randomEnchant: c.item.randomEnchant,
+        duration: d.duration, untilLevel: d.until, sources: sources(c.item, recipes, bossZones), randomEnchant: c.item.randomEnchant,
         wowheadUrl: `https://www.wowhead.com/forever/item=${c.item.id}`,
       };
     };

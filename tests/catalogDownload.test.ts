@@ -158,4 +158,23 @@ describe("downloadCatalog", () => {
     expect(recipes.map((r) => r.recipeId)).toEqual([1353]);
     expect(c2.fetchJson.mock.calls.filter(([p]) => p === "/data/wow/recipe/1353")).toHaveLength(1);
   });
+
+  it("downloads zone tooltips for the curated dungeons; a failed zone is logged and skipped", async () => {
+    const client = makeClient();
+    const log = vi.fn();
+    const fetchZone = vi.fn(async (id: number) =>
+      id === 718 ? { name: "Cuevas de los Lamentos", tooltip: "<table><tr><td>Nivel 17-27<br>Tipo: Mazmorra</td></tr></table>" } : null,
+    );
+    const progress = vi.fn();
+    const { zones } = await downloadCatalog({ client, fetchTooltip: async () => null, fetchZone, maxLevel: 1, log, onProgress: progress });
+    expect(fetchZone).toHaveBeenCalledTimes(26);
+    expect(zones).toEqual([{ id: 718, name: "Cuevas de los Lamentos", type: "Mazmorra", levels: "17-27", territory: null, location: null }]);
+    expect(log).toHaveBeenCalledWith("zone 2437 unavailable");
+    expect(progress).toHaveBeenCalledWith(expect.objectContaining({ phase: "zones", total: 26 }));
+  });
+
+  it("skips the zones phase when no fetchZone is given", async () => {
+    const { zones } = await downloadCatalog({ client: makeClient(), fetchTooltip: async () => null, maxLevel: 1, log: vi.fn() });
+    expect(zones).toEqual([]);
+  });
 });

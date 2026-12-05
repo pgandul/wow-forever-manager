@@ -1,6 +1,8 @@
 import type { CharacterApi, ProfileExtrasApi } from "@/lib/blizzard/character";
 import type { CatalogStore } from "@/lib/catalog/store";
 import type { ParsedTooltip } from "@/lib/catalog/tooltipStats";
+import { DUNGEONS } from "@/lib/dungeons/dungeons";
+import type { ZoneInfo } from "@/lib/wowhead/zone";
 import { computeUpgrades, type RecipeInfo, type SlotUpgrades } from "@/lib/upgrades/engine";
 import { mergeBlizzardStats } from "@/lib/upgrades/equippedStats";
 import { weightsFor } from "@/lib/upgrades/weights";
@@ -17,8 +19,17 @@ export interface UpgradesView { spec: { id: number; name: string; detected: bool
 export interface UpgradeServiceDeps {
   api: Pick<CharacterApi, "getProfile" | "getEquipment">;
   extras: ProfileExtrasApi;
-  catalog: Pick<CatalogStore, "info" | "items" | "recipesByItem">;
+  catalog: Pick<CatalogStore, "info" | "items" | "recipesByItem" | "zones">;
   equippedStats: (id: number) => Promise<ParsedTooltip | null>;
+}
+
+export function buildBossZones(zones: Map<number, ZoneInfo>): Map<string, ZoneInfo> {
+  const out = new Map<string, ZoneInfo>();
+  for (const d of DUNGEONS) {
+    const zone = zones.get(d.zoneId);
+    if (zone) for (const boss of d.bosses) out.set(boss, zone);
+  }
+  return out;
 }
 
 export async function loadUpgrades(slug: string, deps: UpgradeServiceDeps): Promise<UpgradesView> {
@@ -41,7 +52,9 @@ export async function loadUpgrades(slug: string, deps: UpgradeServiceDeps): Prom
   }
   const recipes = new Map<number, RecipeInfo[]>();
   for (const [itemId, rows] of deps.catalog.recipesByItem()) {
-    recipes.set(itemId, rows.map((r) => ({ profession: r.professionName, known: known.has(r.recipeId) })));
+    recipes.set(itemId, rows.map((r) => ({ profession: r.professionName, known: known.has(r.recipeId),
+      reagents: r.reagents.map(({ name, quantity }) => ({ name, quantity })),
+    })));
   }
 
   const equipped = await Promise.all(
@@ -57,6 +70,6 @@ export async function loadUpgrades(slug: string, deps: UpgradeServiceDeps): Prom
   return {
     spec: { id: spec.specId, name: spec.name, detected },
     level: profile.level,
-    slots: computeUpgrades({ level: profile.level, classId, spec, equipped, catalog: deps.catalog.items(), recipes }),
+    slots: computeUpgrades({ level: profile.level, classId, spec, equipped, catalog: deps.catalog.items(), recipes, bossZones: buildBossZones(deps.catalog.zones()) }),
   };
 }

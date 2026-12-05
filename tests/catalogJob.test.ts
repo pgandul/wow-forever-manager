@@ -50,4 +50,15 @@ describe("catalog job", () => {
     expect(warn).toHaveBeenCalledWith("[catalog] descarga fallida:", "Blizzard respondió 503");
     warn.mockRestore();
   });
+
+  it("stores the zones returned by run", async () => {
+    const store = createCatalogStore(":memory:");
+    const zone = { id: 718, name: "Cuevas de los Lamentos", type: "Mazmorra", levels: "17-27", territory: "Horda", location: null };
+    const d = deferred<{ items: CatalogItem[]; recipes: []; zones: typeof zone[] }>();
+    const job = createCatalogJob({ store, run: () => d.promise });
+    job.start();
+    d.resolve({ items: [item], recipes: [], zones: [zone] });
+    await d.promise; await Promise.resolve(); await Promise.resolve();
+    expect(store.zones().get(zone.id)).toEqual(zone);
+  });
 });
