@@ -58,4 +58,12 @@ describe("catalog store", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+  it("stores and returns zones; replaceAll without zones clears them", () => {
+    const s = createCatalogStore(":memory:");
+    const zone = { id: 718, name: "Cuevas de los Lamentos", type: "Mazmorra", levels: "17-27", territory: "Horda", location: "Los Baldíos" };
+    s.replaceAll([item(1)], [], "2026-12-05T10:00:00.000Z", [zone]);
+    expect(s.zones().get(718)).toEqual(zone);
+    s.replaceAll([item(1)], [], "2026-12-06T10:00:00.000Z");
+    expect(s.zones().size).toBe(0);
+  });
 });

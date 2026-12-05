@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { JobStatus } from "@/lib/catalog/job";
 
-const PHASE: Record<string, string> = { items: "Objetos por nivel", tooltips: "Estadísticas (Wowhead)", recipes: "Recetas" };
+const PHASE: Record<string, string> = { items: "Objetos por nivel", tooltips: "Estadísticas (Wowhead)", recipes: "Recetas", zones: "Mazmorras" };
 
 export default function CatalogStatus({ onReady }: { onReady: () => void }) {
   const [status, setStatus] = useState<JobStatus | null>(null);

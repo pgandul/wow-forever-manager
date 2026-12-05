@@ -4,7 +4,7 @@ import { loadConfig } from "@/lib/config";
 import { createCache, cached } from "@/lib/cache";
 import { createBlizzardClient } from "@/lib/blizzard/client";
 import { createCharacterApi, createProfileExtrasApi } from "@/lib/blizzard/character";
-import { getItemTooltip, fetchTooltipJson } from "@/lib/wowhead/tooltip";
+import { getItemTooltip, fetchTooltipJson, fetchWowheadTooltip } from "@/lib/wowhead/tooltip";
 import { createCatalogStore, type CatalogStore } from "@/lib/catalog/store";
 import { createCatalogJob, type CatalogJob } from "@/lib/catalog/job";
 import { downloadCatalog } from "@/lib/catalog/download";
@@ -35,7 +35,10 @@ export function getCatalog(): { store: CatalogStore; job: CatalogJob } {
     const client = createBlizzardClient(cfg);
     const job = createCatalogJob({
       store,
-      run: (onProgress) => downloadCatalog({ client, fetchTooltip: (id) => fetchTooltipJson(id), onProgress }),
+      run: (onProgress) => downloadCatalog({
+        client, fetchTooltip: (id) => fetchTooltipJson(id), onProgress,
+        fetchZone: (id) => fetchWowheadTooltip("zone", id, { locale: "es" }),
+      }),
     });
     catalog = { store, job };
   }

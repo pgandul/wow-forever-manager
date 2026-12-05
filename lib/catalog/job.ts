@@ -1,5 +1,6 @@
 import type { CatalogStore } from "@/lib/catalog/store";
 import type { CatalogItem, RecipeRow } from "@/lib/catalog/types";
+import type { ZoneInfo } from "@/lib/wowhead/zone";
 import type { Phase, Progress } from "@/lib/catalog/download";
 
 export interface JobStatus {
@@ -10,7 +11,7 @@ export interface CatalogJob { status(): JobStatus; start(): JobStatus }
 
 export function createCatalogJob(deps: {
   store: CatalogStore;
-  run: (onProgress: (p: Progress) => void) => Promise<{ items: CatalogItem[]; recipes: RecipeRow[] }>;
+  run: (onProgress: (p: Progress) => void) => Promise<{ items: CatalogItem[]; recipes: RecipeRow[]; zones?: ZoneInfo[] }>;
   now?: () => Date;
 }): CatalogJob {
   const now = deps.now ?? (() => new Date());
@@ -34,8 +35,8 @@ export function createCatalogJob(deps: {
       progress = null;
       error = null;
       deps.run((p) => { progress = p; })
-        .then(({ items, recipes }) => {
-          deps.store.replaceAll(items, recipes, now().toISOString());
+        .then(({ items, recipes, zones }) => {
+          deps.store.replaceAll(items, recipes, now().toISOString(), zones ?? []);
           state = "idle";
           progress = null;
         })
