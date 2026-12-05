@@ -34,7 +34,8 @@ describe("downloadCatalog", () => {
     const client = makeClient();
     const fetchTooltip = vi.fn(async (id: number) => (id === 5766 ? robeTooltip : null));
     const progress = vi.fn();
-    const { items, recipes } = await downloadCatalog({ client, fetchTooltip, onProgress: progress, maxLevel: 3 });
+    const log = vi.fn();
+    const { items, recipes } = await downloadCatalog({ client, fetchTooltip, onProgress: progress, maxLevel: 3, log });
 
     expect(client.fetchJson).toHaveBeenCalledWith(
       "/data/wow/search/item?required_level=1&is_equippable=true&orderby=id&_page=1", "static",
@@ -51,6 +52,7 @@ describe("downloadCatalog", () => {
       expect.objectContaining({ recipeId: 1353, professionId: 165, itemId: 5766, professionName: "Peletería" }),
     ]);
     expect(progress).toHaveBeenCalledWith(expect.objectContaining({ phase: "tooltips" }));
+    expect(log).toHaveBeenCalledWith("tooltip 2141 no disponible");
   });
 
   it("aborta si falla la búsqueda de Blizzard", async () => {
@@ -67,5 +69,28 @@ describe("downloadCatalog", () => {
     expect(items.length).toBe(5);
     expect(recipes).toEqual([]);
     expect(log).toHaveBeenCalled();
+  });
+
+  it("si fetchTooltip lanza, lo registra y conserva el objeto sin estadísticas", async () => {
+    const client = makeClient();
+    const log = vi.fn();
+    const fetchTooltip = vi.fn(async (id: number) => {
+      if (id === 2141) throw new Error("red caída");
+      return id === 5766 ? robeTooltip : null;
+    });
+    const { items } = await downloadCatalog({ client, fetchTooltip, maxLevel: 3, log });
+    expect(items.map((i) => i.id)).toEqual([2141, 2446, 5766, 7958, 9769]);
+    expect(items.find((i) => i.id === 2141)!.stats).toEqual({});
+    expect(items.find((i) => i.id === 5766)!.stats).toMatchObject({ int: 8 });
+    expect(log).toHaveBeenCalledWith("tooltip 2141: red caída");
+  });
+
+  it("deduplica recetas repetidas en varias categorías", async () => {
+    const tier = { categories: [{ recipes: [{ id: 1353 }, { id: 1353 }] }, { recipes: [{ id: 1353 }] }] };
+    const profWithTier = { ...profession165, skill_tiers: [{ id: 2 }] };
+    const c2 = makeClient({ "/data/wow/profession/165": profWithTier, "/data/wow/profession/165/skill-tier/2": tier });
+    const { recipes } = await downloadCatalog({ client: c2, fetchTooltip: async () => null, maxLevel: 3, log: vi.fn() });
+    expect(recipes.map((r) => r.recipeId)).toEqual([1353]);
+    expect(c2.fetchJson.mock.calls.filter(([p]) => p === "/data/wow/recipe/1353")).toHaveLength(1);
   });
 });

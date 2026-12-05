@@ -68,7 +68,7 @@ export function createCatalogStore(file: string): CatalogStore {
       return (db.prepare("SELECT * FROM items ORDER BY id").all() as ItemRow[]).map((r) => ({
         id: r.id, name: r.name_es, icon: r.icon, quality: r.quality, itemLevel: r.item_level, requiredLevel: r.required_level,
         inventoryType: r.inventory_type, itemClass: r.item_class, itemSubclass: r.item_subclass,
-        stats: JSON.parse(r.stats_json), drop: r.drop_npc ? { npc: r.drop_npc, chance: r.drop_chance } : null,
+        stats: JSON.parse(r.stats_json), drop: r.drop_npc !== null ? { npc: r.drop_npc, chance: r.drop_chance } : null,
         randomEnchant: r.random_enchant === 1,
       }));
     },
@@ -79,7 +79,9 @@ export function createCatalogStore(file: string): CatalogStore {
           recipeId: r.recipe_id, professionId: r.profession_id, professionName: r.profession_name,
           itemId: r.item_id, reagents: JSON.parse(r.reagents_json),
         };
-        map.set(r.item_id, [...(map.get(r.item_id) ?? []), row]);
+        const list = map.get(r.item_id);
+        if (list) list.push(row);
+        else map.set(r.item_id, [row]);
       }
       return map;
     },

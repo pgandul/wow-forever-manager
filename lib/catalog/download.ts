@@ -24,7 +24,7 @@ interface SearchResult {
     inventory_type: { type: string }; item_class: { id: number }; item_subclass: { id: number }; quality: { type: string };
   };
 }
-interface SearchPage { pageCount: number; resultCountCapped?: boolean; results: SearchResult[] }
+interface SearchPage { pageCount?: number; resultCountCapped?: boolean; results: SearchResult[] }
 interface Ref { id: number; name?: string }
 
 async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>) {
@@ -57,7 +57,7 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
           itemClass: d.item_class.id, itemSubclass: d.item_subclass.id, stats: {}, drop: null, randomEnchant: false,
         });
       }
-      if (page >= res.pageCount) break;
+      if (page >= (res.pageCount ?? 1)) break;
     }
     report({ phase: "items", done: lvl, total: maxLevel });
   }
@@ -66,7 +66,14 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
   // 2. Tooltips de Wowhead (un fallo deja el objeto sin estadísticas)
   let done = 0;
   await pool(items, size, async (item) => {
-    const parsed = parseItemStats(await fetchTooltip(item.id));
+    let parsed: ReturnType<typeof parseItemStats> = null;
+    try {
+      parsed = parseItemStats(await fetchTooltip(item.id));
+    } catch (err) {
+      log(`tooltip ${item.id}: ${(err as Error).message}`);
+      report({ phase: "tooltips", done: ++done, total: items.length });
+      return;
+    }
     if (parsed) {
       item.icon = parsed.icon;
       item.stats = parsed.stats;
@@ -80,6 +87,7 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
 
   // 3. Recetas (los fallos se registran y se continúa)
   const recipes: RecipeRow[] = [];
+  const seen = new Set<number>();
   const refs: { recipeId: number; professionId: number; professionName: string }[] = [];
   try {
     const index = await client.fetchJson<{ professions: Ref[] }>("/data/wow/profession/index", "static");
@@ -91,7 +99,10 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
             `/data/wow/profession/${p.id}/skill-tier/${tier.id}`, "static",
           );
           for (const c of t.categories ?? []) {
-            for (const r of c.recipes) refs.push({ recipeId: r.id, professionId: p.id, professionName: prof.name });
+            for (const r of c.recipes) if (!seen.has(r.id)) {
+              seen.add(r.id);
+              refs.push({ recipeId: r.id, professionId: p.id, professionName: prof.name });
+            }
           }
         }
       } catch (err) {
