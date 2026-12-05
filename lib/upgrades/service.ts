@@ -2,6 +2,7 @@ import type { CharacterApi, ProfileExtrasApi } from "@/lib/blizzard/character";
 import type { CatalogStore } from "@/lib/catalog/store";
 import type { ParsedTooltip } from "@/lib/catalog/tooltipStats";
 import { computeUpgrades, type RecipeInfo, type SlotUpgrades } from "@/lib/upgrades/engine";
+import { mergeBlizzardStats } from "@/lib/upgrades/equippedStats";
 import { weightsFor } from "@/lib/upgrades/weights";
 
 export class CatalogMissingError extends Error {
@@ -49,7 +50,7 @@ export async function loadUpgrades(slug: string, deps: UpgradeServiceDeps): Prom
       id: i.item.id,
       name: i.name ?? `#${i.item.id}`,
       inventoryType: i.inventory_type?.type ?? null,
-      stats: (await deps.equippedStats(i.item.id).catch(() => null))?.stats ?? {},
+      stats: mergeBlizzardStats((await deps.equippedStats(i.item.id).catch(() => null))?.stats ?? {}, i.stats),
     })),
   );
 
