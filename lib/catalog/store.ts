@@ -14,7 +14,7 @@ export interface CatalogStore {
 interface ItemRow {
   id: number; name_es: string; item_level: number; required_level: number; inventory_type: string;
   item_class: number; item_subclass: number; quality: string; icon: string | null; stats_json: string;
-  drop_npc: string | null; drop_chance: number | null; random_enchant: number;
+  drop_npc: string | null; drop_chance: number | null; random_enchant: number; classes_json: string | null;
 }
 interface RecipeDbRow { recipe_id: number; profession_id: number; profession_name: string; item_id: number; reagents_json: string }
 
@@ -22,18 +22,23 @@ export function createCatalogStore(file: string): CatalogStore {
   if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new Database(file);
   db.pragma("journal_mode = WAL");
+  const cols = db.prepare("PRAGMA table_info(items)").all() as { name: string }[];
+  if (cols.length > 0 && !cols.some((c) => c.name === "classes_json")) {
+    // Esquema antiguo: el catálogo se puede volver a descargar
+    db.exec("DROP TABLE IF EXISTS items; DROP TABLE IF EXISTS recipes; DROP TABLE IF EXISTS meta;");
+  }
   db.exec(`
     CREATE TABLE IF NOT EXISTS items (
       id INTEGER PRIMARY KEY, name_es TEXT NOT NULL, item_level INTEGER NOT NULL, required_level INTEGER NOT NULL,
       inventory_type TEXT NOT NULL, item_class INTEGER NOT NULL, item_subclass INTEGER NOT NULL, quality TEXT NOT NULL,
-      icon TEXT, stats_json TEXT NOT NULL, drop_npc TEXT, drop_chance REAL, random_enchant INTEGER NOT NULL);
+      icon TEXT, stats_json TEXT NOT NULL, drop_npc TEXT, drop_chance REAL, random_enchant INTEGER NOT NULL, classes_json TEXT);
     CREATE TABLE IF NOT EXISTS recipes (
       recipe_id INTEGER PRIMARY KEY, profession_id INTEGER NOT NULL, profession_name TEXT NOT NULL,
       item_id INTEGER NOT NULL, reagents_json TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   `);
   const insItem = db.prepare(`INSERT INTO items VALUES (@id, @name_es, @item_level, @required_level, @inventory_type,
-    @item_class, @item_subclass, @quality, @icon, @stats_json, @drop_npc, @drop_chance, @random_enchant)`);
+    @item_class, @item_subclass, @quality, @icon, @stats_json, @drop_npc, @drop_chance, @random_enchant, @classes_json)`);
   const insRecipe = db.prepare("INSERT INTO recipes VALUES (@recipe_id, @profession_id, @profession_name, @item_id, @reagents_json)");
   const setMeta = db.prepare("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value");
 
@@ -44,7 +49,7 @@ export function createCatalogStore(file: string): CatalogStore {
         id: i.id, name_es: i.name, item_level: i.itemLevel, required_level: i.requiredLevel, inventory_type: i.inventoryType,
         item_class: i.itemClass, item_subclass: i.itemSubclass, quality: i.quality, icon: i.icon,
         stats_json: JSON.stringify(i.stats), drop_npc: i.drop?.npc ?? null, drop_chance: i.drop?.chance ?? null,
-        random_enchant: i.randomEnchant ? 1 : 0,
+        random_enchant: i.randomEnchant ? 1 : 0, classes_json: i.classes ? JSON.stringify(i.classes) : null,
       });
     }
     for (const r of recipes) {
@@ -69,7 +74,7 @@ export function createCatalogStore(file: string): CatalogStore {
         id: r.id, name: r.name_es, icon: r.icon, quality: r.quality, itemLevel: r.item_level, requiredLevel: r.required_level,
         inventoryType: r.inventory_type, itemClass: r.item_class, itemSubclass: r.item_subclass,
         stats: JSON.parse(r.stats_json), drop: r.drop_npc !== null ? { npc: r.drop_npc, chance: r.drop_chance } : null,
-        randomEnchant: r.random_enchant === 1,
+        randomEnchant: r.random_enchant === 1, classes: r.classes_json ? JSON.parse(r.classes_json) : null,
       }));
     },
     recipesByItem() {

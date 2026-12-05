@@ -8,6 +8,7 @@ import greenweave from "./fixtures/tooltips/9769.json";
 import throwingDagger from "./fixtures/tooltips/3108.json";
 import kiteShield from "./fixtures/tooltips/2446.json";
 import herbalist from "./fixtures/tooltips/7349.json";
+import benediction from "./fixtures/tooltips/289296.json";
 import cuirboulli from "./fixtures/tooltips/2141.json";
 
 describe("tooltipText", () => {
@@ -19,12 +20,17 @@ describe("tooltipText", () => {
 });
 
 describe("parseItemStats", () => {
+  it("restricción de clase: sacerdote para Benediction, null si no hay", () => {
+    expect(parseItemStats(benediction)?.classes).toEqual([5]);
+    expect(parseItemStats(cobrahn)?.classes).toBeNull();
+  });
   it("atributos, armadura y botín", () => {
     expect(parseItemStats(cobrahn)).toEqual({
       icon: "inv_belt_03",
       stats: { armor: 107, str: 7, agi: 3 },
       drop: { npc: "Lord Cobrahn", chance: 30.43 },
       randomEnchant: false,
+      classes: null,
     });
   });
   it("poder de hechizos genérico", () => {

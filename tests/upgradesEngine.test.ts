@@ -10,7 +10,7 @@ function item(p: Partial<CatalogItem> & { int?: number }): CatalogItem {
   const { int, ...rest } = p;
   return {
     id: nextId++, name: "x", icon: null, quality: "UNCOMMON", itemLevel: 20, requiredLevel: 20,
-    inventoryType: "HEAD", itemClass: 4, itemSubclass: 1, stats: { int: int ?? 0 }, drop: null, randomEnchant: false,
+    inventoryType: "HEAD", itemClass: 4, itemSubclass: 1, stats: { int: int ?? 0 }, drop: null, randomEnchant: false, classes: null,
     ...rest,
   };
 }
@@ -167,6 +167,15 @@ describe("computeUpgrades", () => {
     expect(s.now).toEqual([]);
     expect(s.soon).toHaveLength(1);
     expect(s.soon[0]).toMatchObject({ id: mail.id, requiredLevel: 40 });
+  });
+
+  it("excluye objetos restringidos a otra clase", () => {
+    const priest = item({ int: 50, requiredLevel: 10, classes: [5] });
+    const open = item({ int: 10, requiredLevel: 10 });
+    const mage = slot(run({ classId: 8, catalog: [priest, open] }), "HEAD");
+    expect(mage.now.map((x) => x.id)).toEqual([open.id]);
+    const pr = slot(run({ classId: 5, catalog: [priest, open] }), "HEAD");
+    expect(pr.now.map((x) => x.id)).toContain(priest.id);
   });
 
   it("un anillo vacío: equipped null y la ganancia es la puntuación", () => {

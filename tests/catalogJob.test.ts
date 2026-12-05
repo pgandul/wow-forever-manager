@@ -5,7 +5,7 @@ import type { CatalogItem } from "@/lib/catalog/types";
 
 const item: CatalogItem = {
   id: 1, name: "A", icon: null, quality: "RARE", itemLevel: 10, requiredLevel: 5, inventoryType: "HEAD",
-  itemClass: 4, itemSubclass: 1, stats: {}, drop: null, randomEnchant: false,
+  itemClass: 4, itemSubclass: 1, stats: {}, drop: null, randomEnchant: false, classes: null,
 };
 
 function deferred<T>() {

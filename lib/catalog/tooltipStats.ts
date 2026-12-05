@@ -5,6 +5,7 @@ export interface ParsedTooltip {
   stats: ItemStats;
   drop: DropInfo | null;
   randomEnchant: boolean;
+  classes: number[] | null;
 }
 
 const ICON_RE = /^[a-z0-9_-]+$/i;
@@ -12,6 +13,12 @@ const ATTR: Record<string, StatKey> = { Strength: "str", Agility: "agi", Stamina
 const SCHOOL: Record<string, StatKey> = {
   Arcane: "arcane", Fire: "fire", Frost: "frost", Nature: "nature", Shadow: "shadow", Holy: "holy",
 };
+
+const CLASS_IDS: Record<string, number> = {
+  Warrior: 1, Paladin: 2, Hunter: 3, Rogue: 4, Priest: 5, Shaman: 7, Mage: 8, Warlock: 9, Druid: 11,
+};
+const CLASS_NAMES = Object.keys(CLASS_IDS).join("|");
+const CLASSES_RE = new RegExp(`Classes: ((?:${CLASS_NAMES})(?:, (?:${CLASS_NAMES}))*)`);
 
 /** Texto plano del HTML del tooltip: una línea por <br> o celda, sin etiquetas ni comentarios. */
 export function tooltipText(html: string): string {
@@ -65,10 +72,12 @@ export function parseItemStats(json: unknown): ParsedTooltip | null {
   }
   const npc = text.match(/^Dropped by: (.+)$/m);
   const chance = text.match(/^Drop Chance: (\d+(?:\.\d+)?)%$/m);
+  const cls = text.match(CLASSES_RE);
   return {
     icon: typeof o.icon === "string" && ICON_RE.test(o.icon) ? o.icon.toLowerCase() : null,
     stats,
     drop: npc ? { npc: npc[1], chance: chance ? Number(chance[1]) : null } : null,
     randomEnchant: text.includes("<Random enchantment>"),
+    classes: cls ? cls[1].split(", ").map((n) => CLASS_IDS[n]) : null,
   };
 }

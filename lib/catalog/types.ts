@@ -22,6 +22,8 @@ export interface CatalogItem {
   stats: ItemStats;
   drop: DropInfo | null;
   randomEnchant: boolean;
+  /** Ids de clase permitidas; null = sin restricción. */
+  classes: number[] | null;
 }
 
 export interface RecipeRow {

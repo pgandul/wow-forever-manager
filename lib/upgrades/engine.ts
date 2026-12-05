@@ -103,6 +103,7 @@ export function computeUpgrades(input: EngineInput): SlotUpgrades[] {
     const candidates: Candidate[] = [];
     for (const item of catalog) {
       if (equippedIds.has(item.id)) continue;
+      if (item.classes && !item.classes.includes(classId)) continue;
       if (!groupsOf(item, canDualWield).includes(group)) continue;
       const min = minLevelFor(classId, item);
       if (min === null) continue;

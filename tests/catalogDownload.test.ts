@@ -55,6 +55,19 @@ describe("downloadCatalog", () => {
     expect(log).toHaveBeenCalledWith("tooltip 2141 no disponible");
   });
 
+  it("descarta objetos de prueba: nivel requerido <= 1 con nivel de objeto alto", async () => {
+    const base = (search22.results as { data: { id: number } }[]).find((r) => r.data.id === 2141)!;
+    const mk = (id: number, level: number, required: number) => {
+      const r = structuredClone(base) as { data: { id: number; level: number; required_level: number } };
+      r.data.id = id; r.data.level = level; r.data.required_level = required;
+      return r;
+    };
+    const page = { ...EMPTY, pageCount: 1, results: [mk(900001, 30, 1), mk(900002, 5, 1), mk(900003, 20, 1)] };
+    const client = makeClient({ "/data/wow/search/item?required_level=1&is_equippable=true&orderby=id&_page=1": page });
+    const { items } = await downloadCatalog({ client, fetchTooltip: async () => null, maxLevel: 1, log: vi.fn() });
+    expect(items.map((i) => i.id)).toEqual([900002, 900003]);
+  });
+
   it("aborta si falla la búsqueda de Blizzard", async () => {
     const client = makeClient({
       "/data/wow/search/item?required_level=1&is_equippable=true&orderby=id&_page=1": new UpstreamError("boom", 503),

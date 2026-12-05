@@ -17,6 +17,10 @@ export interface DownloadDeps {
 export const CRAFT_PROFESSIONS = [164, 165, 197, 202, 171, 333];
 const EXCLUDED_INVENTORY = new Set(["BODY", "TABARD", "BAG", "AMMO", "QUIVER", "RELIC", "NON_EQUIP"]);
 
+/** Objetos de prueba/placeholder: nivel requerido ≤ 1 pero estadísticas de banda (nivel de objeto alto). */
+const PLACEHOLDER_MAX_REQUIRED_LEVEL = 1;
+const PLACEHOLDER_MIN_ITEM_LEVEL = 20;
+
 type Localized = Record<string, string | undefined>;
 interface SearchResult {
   data: {
@@ -51,10 +55,12 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
       if (res.resultCountCapped) log(`nivel ${lvl}: resultados recortados por Blizzard`);
       for (const { data: d } of res.results) {
         if (!d.is_equippable || d.quality.type === "POOR" || EXCLUDED_INVENTORY.has(d.inventory_type.type)) continue;
+        if (d.required_level <= PLACEHOLDER_MAX_REQUIRED_LEVEL && d.level > PLACEHOLDER_MIN_ITEM_LEVEL) continue;
         byId.set(d.id, {
           id: d.id, name: d.name.es_ES ?? d.name.en_US ?? `#${d.id}`, icon: null, quality: d.quality.type,
           itemLevel: d.level, requiredLevel: d.required_level, inventoryType: d.inventory_type.type,
           itemClass: d.item_class.id, itemSubclass: d.item_subclass.id, stats: {}, drop: null, randomEnchant: false,
+          classes: null,
         });
       }
       if (page >= (res.pageCount ?? 1)) break;
@@ -79,6 +85,7 @@ export async function downloadCatalog(deps: DownloadDeps): Promise<{ items: Cata
       item.stats = parsed.stats;
       item.drop = parsed.drop;
       item.randomEnchant = parsed.randomEnchant;
+      item.classes = parsed.classes;
     } else {
       log(`tooltip ${item.id} no disponible`);
     }
